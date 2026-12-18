@@ -45,6 +45,8 @@
 
 <body>
 
+  <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
+
   <!-- ================================================================
        HEADER / NAVBAR
        ================================================================ -->
@@ -65,13 +67,14 @@
           <li><a href="#ods" class="nav-link">ODS 3</a></li>
           <li><a href="download.html" class="nav-link">Descargar</a></li>
           <li>
-            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro">
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro"
+              aria-pressed="false">
               <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
               <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="5" />
                 <line x1="12" y1="1" x2="12" y2="3" />
                 <line x1="12" y1="21" x2="12" y2="23" />
@@ -87,15 +90,16 @@
           <li>
             <a href="download.html" class="btn-pill-primary" id="navCta">
               Obtener PyVision
-              <span class="btn-arrow">→</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
           </li>
         </ul>
       </nav>
 
-      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú">
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú"
+        aria-expanded="false" aria-controls="mobileMenuPanel">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round">
+          stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6" />
           <line x1="3" y1="12" x2="21" y2="12" />
           <line x1="3" y1="18" x2="21" y2="18" />
@@ -106,13 +110,13 @@
   </header>
 
   <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
 
   <!-- Mobile Menu Panel -->
-  <nav class="mobile-menu-panel" id="mobileMenuPanel" aria-label="Menú móvil">
-    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
+  <nav class="mobile-menu-panel" id="mobileMenuPanel" aria-label="Menú móvil" aria-hidden="true">
+    <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round">
+        stroke-linecap="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18" />
         <line x1="6" y1="6" x2="18" y2="18" />
       </svg>
@@ -124,13 +128,14 @@
     <div class="mobile-nav-divider"></div>
     <div class="mobile-theme-toggle-row">
       <span>Cambiar tema</span>
-      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Cambiar tema claro/oscuro">
+      <button type="button" class="theme-toggle" id="mobileThemeToggle" aria-label="Cambiar tema claro/oscuro"
+        aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="5" />
           <line x1="12" y1="1" x2="12" y2="3" />
           <line x1="12" y1="21" x2="12" y2="23" />
@@ -143,10 +148,10 @@
         </svg>
       </button>
     </div>
-    <a href="download.html" class="mobile-nav-cta">Obtener PyVision <span class="btn-arrow">→</span></a>
+    <a href="download.html" class="mobile-nav-cta">Obtener PyVision <span class="btn-arrow" aria-hidden="true">→</span></a>
   </nav>
 
-  <main>
+  <main id="mainContent">
 
     <!-- ================================================================
          SECTION 1: HERO SECTION
@@ -205,8 +210,8 @@
                   <span class="dot dot-green"></span>
                 </div>
                 <span class="window-title">Dashboard - Interfaz PySide6</span>
-                <div class="window-status">
-                  <span class="status-indicator"></span>
+                <div class="window-status" aria-live="polite">
+                  <span class="status-indicator" aria-hidden="true"></span>
                   <span id="postureStatus">✓ Postura Optimizada</span>
                 </div>
               </div>
@@ -223,12 +228,14 @@
                   </div>
                 </div>
 
-                <canvas id="poseCanvas" class="pose-mesh-canvas"></canvas>
+                <canvas id="poseCanvas" class="pose-mesh-canvas" role="img"
+                  aria-label="Simulación interactiva de detección postural con MediaPipe"></canvas>
 
-                <div class="mockup-controls">
-                  <button class="control-btn active" data-mode="posture">Monitoreo</button>
-                  <button class="control-btn" data-mode="mesh">MediaPipe</button>
-                  <button class="control-btn" data-mode="alert">Simular Alerta</button>
+                <div class="mockup-controls" role="group" aria-label="Modos de simulación postural">
+                  <button type="button" class="control-btn active" data-mode="posture"
+                    aria-pressed="true">Monitoreo</button>
+                  <button type="button" class="control-btn" data-mode="mesh" aria-pressed="false">MediaPipe</button>
+                  <button type="button" class="control-btn" data-mode="alert" aria-pressed="false">Simular Alerta</button>
                 </div>
               </div>
             </div>
@@ -259,7 +266,7 @@
                 <polyline points="12 6 12 12 16 14" />
               </svg>
             </div>
-            <h4>Sesión de Enfoque</h4>
+            <h3>Sesión de Enfoque</h3>
             <p>Gestión del tiempo inspirada en la técnica Pomodoro con intervalos de trabajo configurables.</p>
           </div>
           <div class="ui-feature-box">
@@ -270,7 +277,7 @@
                 <circle cx="12" cy="12" r="3" />
               </svg>
             </div>
-            <h4>Monitoreo en Tiempo Real</h4>
+            <h3>Monitoreo en Tiempo Real</h3>
             <p>Visualización de la malla de puntos clave (MediaPipe) sobre el feed de la cámara.</p>
           </div>
           <div class="ui-feature-box">
@@ -282,7 +289,7 @@
                 <circle cx="12" cy="12" r="2" />
               </svg>
             </div>
-            <h4>Gestión de Objetivos</h4>
+            <h3>Gestión de Objetivos</h3>
             <p>Metas personalizadas a corto plazo con temporizadores y métricas de cumplimiento.</p>
           </div>
           <div class="ui-feature-box">
@@ -300,7 +307,7 @@
                 <line x1="17" y1="16" x2="23" y2="16" />
               </svg>
             </div>
-            <h4>Preferencias</h4>
+            <h3>Preferencias</h3>
             <p>Control de alertas sonoras, notificaciones en pantalla y calibración de sensibilidad de postura.</p>
           </div>
         </div>

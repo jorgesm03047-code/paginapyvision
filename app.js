@@ -23,6 +23,16 @@ function initThemeToggle() {
   const toggleBtn = document.getElementById('themeToggle');
   const mobileToggleBtn = document.getElementById('mobileThemeToggle');
 
+  function syncThemeAria() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const label = isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+    [toggleBtn, mobileToggleBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', label);
+    });
+  }
+
   // Check for saved preference or system preference
   const savedTheme = localStorage.getItem('pyvision-theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -30,6 +40,7 @@ function initThemeToggle() {
   if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
+  syncThemeAria();
 
   function toggleTheme() {
     const currentTheme = document.documentElement.getAttribute('data-theme');
@@ -42,6 +53,7 @@ function initThemeToggle() {
     }
 
     localStorage.setItem('pyvision-theme', newTheme);
+    syncThemeAria();
   }
 
   if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
@@ -55,6 +67,7 @@ function initThemeToggle() {
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
+      syncThemeAria();
     }
   });
 }
@@ -354,8 +367,12 @@ function initMockupTelemetry() {
   // Control Mode Toggle Handler
   controlBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      controlBtns.forEach((b) => b.classList.remove('active'));
+      controlBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       mode = btn.dataset.mode;
 
       if (postureStatusElement) {
@@ -490,43 +507,71 @@ function initMobileMenu() {
 
   if (!toggleBtn || !panel || !overlay) return;
 
+  const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   function openMenu() {
     panel.classList.add('active');
     overlay.classList.add('active');
+    panel.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     toggleBtn.setAttribute('aria-expanded', 'true');
+    if (closeBtn) {
+      closeBtn.focus();
+    }
   }
 
-  function closeMenu() {
+  function closeMenu(restoreFocus = true) {
     panel.classList.remove('active');
     overlay.classList.remove('active');
+    panel.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     toggleBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) {
+      toggleBtn.focus();
+    }
   }
 
   toggleBtn.addEventListener('click', openMenu);
-  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-  overlay.addEventListener('click', closeMenu);
+  if (closeBtn) closeBtn.addEventListener('click', () => closeMenu(true));
+  overlay.addEventListener('click', () => closeMenu(true));
 
   // Close menu when a navigation link is clicked
   const navLinks = panel.querySelectorAll('.mobile-nav-link');
-  navLinks.forEach(link => {
+  navLinks.forEach((link) => {
     link.addEventListener('click', () => {
-      closeMenu();
+      closeMenu(false);
     });
   });
 
-  // Close menu on Escape key
+  // Keyboard handling: Escape to close & Tab focus trap inside open panel
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && panel.classList.contains('active')) {
-      closeMenu();
+    if (!panel.classList.contains('active')) return;
+
+    if (e.key === 'Escape') {
+      closeMenu(true);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusable = Array.from(panel.querySelectorAll(focusableSelector));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
   // Close menu if window resizes above mobile breakpoint
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768 && panel.classList.contains('active')) {
-      closeMenu();
+      closeMenu(false);
     }
   });
 }

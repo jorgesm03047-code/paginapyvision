@@ -27,6 +27,8 @@
 
 <body>
 
+  <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
+
   <!-- ================================================================
        HEADER / NAVBAR
        ================================================================ -->
@@ -45,7 +47,8 @@
           <li><a href="index.html#ods" class="nav-link">ODS 3</a></li>
           <li><a href="download.html" class="nav-link active" aria-current="page">Descargar</a></li>
           <li>
-            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro">
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro"
+              aria-pressed="false">
               <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
@@ -73,7 +76,8 @@
           </li>
         </ul>
       </nav>
-      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú">
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú"
+        aria-expanded="false" aria-controls="mobileMenuPanel">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6" />
@@ -85,11 +89,11 @@
   </header>
 
   <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
 
   <!-- Mobile Menu Panel -->
-  <nav class="mobile-menu-panel" id="mobileMenuPanel" aria-label="Menú móvil">
-    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
+  <nav class="mobile-menu-panel" id="mobileMenuPanel" aria-label="Menú móvil" aria-hidden="true">
+    <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
         stroke-linecap="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18" />
@@ -103,7 +107,8 @@
     <div class="mobile-nav-divider"></div>
     <div class="mobile-theme-toggle-row">
       <span>Cambiar tema</span>
-      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Cambiar tema claro/oscuro">
+      <button type="button" class="theme-toggle" id="mobileThemeToggle" aria-label="Cambiar tema claro/oscuro"
+        aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
