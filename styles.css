@@ -171,6 +171,18 @@ img {
   display: block;
 }
 
+p,
+.ods-table td:not(.ods-meta-cell),
+.dl-req-list li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.footer-copy {
+  text-align: left;
+}
+
 section[id] {
   scroll-margin-top: 24px;
 }
