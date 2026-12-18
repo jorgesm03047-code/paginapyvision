@@ -4,10 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Descargar PyVision — v1.2.0 · Salud Postural con IA</title>
+  <title>Descargar PyVision — Repositorio, Requisitos e Instalación</title>
   <meta name="description"
-    content="Descarga PyVision v1.2.0 para Windows y macOS. Sistema inteligente de análisis postural con visión artificial. Procesamiento 100% local." />
-  <meta http-equiv="refresh" content="3;url=https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" />
+    content="Descarga PyVision desde GitHub para Windows, macOS y Linux. Requisitos del sistema e instalación paso a paso. Procesamiento 100% local." />
   <link rel="icon" type="image/svg+xml" href="assets/logo-pyvision.svg" />
   <script>
     (function () {
@@ -20,7 +19,6 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="download.css" />
 </head>
 
 <body>
@@ -30,10 +28,10 @@
        ================================================================ -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-container">
-      <a href="index.html" class="brand-logo" aria-label="PyVision Solutions - Inicio">
-        <img src="assets/logo-pyvision.svg" alt="PyVision Solutions" class="logo-light"
+      <a href="index.html" class="brand-logo" aria-label="PyVision - Inicio">
+        <img src="assets/logo-pyvision.svg" alt="Logo de PyVision" class="logo-light"
           style="height: 38px; width: auto; object-fit: contain;" />
-        <img src="assets/logo-pyvision-white.svg" alt="PyVision Solutions" class="logo-dark"
+        <img src="assets/logo-pyvision-white.svg" alt="Logo de PyVision" class="logo-dark"
           style="height: 38px; width: auto; object-fit: contain;" />
       </a>
       <nav aria-label="Navegación principal">
@@ -41,15 +39,15 @@
           <li><a href="index.html#features" class="nav-link">Características</a></li>
           <li><a href="index.html#problem" class="nav-link">Problemática</a></li>
           <li><a href="index.html#ods" class="nav-link">ODS 3</a></li>
-          <li><a href="download.html" class="nav-link">Descargar</a></li>
+          <li><a href="download.html" class="nav-link active" aria-current="page">Descargar</a></li>
           <li>
-            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro">
               <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
               <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="5" />
                 <line x1="12" y1="1" x2="12" y2="3" />
                 <line x1="12" y1="21" x2="12" y2="23" />
@@ -62,13 +60,18 @@
               </svg>
             </button>
           </li>
-          <li><a href="download.html" class="btn-pill-primary">Obtener PyVision <span class="btn-arrow">↓</span></a>
+          <li>
+            <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="btn-pill-primary"
+              target="_blank" rel="noopener noreferrer">
+              Ir a GitHub
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
           </li>
         </ul>
       </nav>
-      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menú">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round">
+          stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6" />
           <line x1="3" y1="12" x2="21" y2="12" />
           <line x1="3" y1="18" x2="21" y2="18" />
@@ -84,7 +87,7 @@
   <nav class="mobile-menu-panel" id="mobileMenuPanel" aria-label="Menú móvil">
     <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round">
+        stroke-linecap="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18" />
         <line x1="6" y1="6" x2="18" y2="18" />
       </svg>
@@ -92,17 +95,17 @@
     <a href="index.html#features" class="mobile-nav-link">Características</a>
     <a href="index.html#problem" class="mobile-nav-link">Problemática</a>
     <a href="index.html#ods" class="mobile-nav-link">ODS 3</a>
-    <a href="download.html" class="mobile-nav-link">Descargar</a>
+    <a href="download.html" class="mobile-nav-link active" aria-current="page">Descargar</a>
     <div class="mobile-nav-divider"></div>
     <div class="mobile-theme-toggle-row">
       <span>Cambiar tema</span>
       <button class="theme-toggle" id="mobileThemeToggle" aria-label="Cambiar tema claro/oscuro">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="5" />
           <line x1="12" y1="1" x2="12" y2="3" />
           <line x1="12" y1="21" x2="12" y2="23" />
@@ -115,15 +118,82 @@
         </svg>
       </button>
     </div>
-    <a href="download.html" class="mobile-nav-cta">Obtener PyVision <span class="btn-arrow">↓</span></a>
+    <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="mobile-nav-cta" target="_blank"
+      rel="noopener noreferrer">Ir a GitHub <span class="btn-arrow" aria-hidden="true">↗</span></a>
   </nav>
 
-  <main class="dl-main" style="min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center;">
-    <div class="container">
-      <h2 style="margin-bottom: 20px;">Las descargas se encuentran ahora en GitHub</h2>
-      <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-muted);">Serás redirigido en unos segundos...</p>
-      <p style="font-size: 1.1rem; color: var(--text-muted);">Si no eres redirigido, <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" style="color: var(--accent-purple); text-decoration: underline; font-weight: bold;">haz clic aquí</a>.</p>
-    </div>
+  <main class="dl-page-main" id="mainContent">
+    <section class="dl-hero-simple">
+      <div class="container dl-hero-content">
+        <span class="section-tag">Código Abierto · Procesamiento Local</span>
+        <h1 class="dl-page-title">Descarga <span class="gradient-text">PyVision</span> desde GitHub</h1>
+        <p class="dl-page-subtitle">
+          El código fuente, las instrucciones actualizadas y los lanzamientos de PyVision se mantienen directamente en
+          nuestro repositorio oficial. Todo el análisis postural se ejecuta 100% en tu equipo sin enviar imágenes a la
+          nube.
+        </p>
+
+        <div class="dl-cta-group">
+          <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="btn-pill-primary"
+            target="_blank" rel="noopener noreferrer">
+            Ver Repositorio en GitHub
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales/releases" class="btn-pill-secondary"
+            target="_blank" rel="noopener noreferrer">
+            Ver Lanzamientos (Releases)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dl-info-section">
+      <div class="container dl-info-grid">
+        <article class="dl-panel">
+          <div class="dl-panel-header">
+            <div class="card-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+              </svg>
+            </div>
+            <h2>Instalación rápida</h2>
+          </div>
+          <p class="dl-panel-desc">
+            Clona el repositorio oficial e instala las dependencias de Python para ejecutar PyVision en minutos:
+          </p>
+          <div class="code-snippet-box">
+            <pre><code id="installCmd">git clone https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales.git
+cd PyVision-H-bitos-Posturales
+pip install -r requirements.txt</code></pre>
+            <button type="button" class="copy-cmd-btn" id="copyInstallBtn" aria-label="Copiar comandos de instalación">
+              Copiar
+            </button>
+          </div>
+        </article>
+
+        <article class="dl-panel">
+          <div class="dl-panel-header">
+            <div class="card-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h2>Requisitos del sistema</h2>
+          </div>
+          <ul class="dl-req-list">
+            <li><strong>Sistema operativo:</strong> Windows 10/11, macOS o Linux (64 bits).</li>
+            <li><strong>Entorno:</strong> Python 3.9 o superior con soporte para MediaPipe y PySide6.</li>
+            <li><strong>Hardware:</strong> Cámara web estándar integrada o externa (720p recomendada).</li>
+            <li><strong>Privacidad:</strong> Sin conexión obligatoria; el video se procesa localmente en memoria.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- ================================================================
@@ -133,7 +203,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-section">
-          <img src="assets/logo-pyvision-white.svg" alt="PyVision Solutions" class="footer-logo"
+          <img src="assets/logo-pyvision-white.svg" alt="PyVision" class="footer-logo"
             style="height: 38px; width: auto; object-fit: contain; margin-bottom: 16px;" />
           <p class="footer-tagline">
             Tu asistente personal de ergonomía basado en Visión por Computadora.
@@ -154,10 +224,10 @@
         <div>
           <div class="footer-col-title">Desarrolladores (BUAP)</div>
           <ul class="footer-links">
-            <li class="footer-link" style="cursor: default; pointer-events: none;">Diego Barbosa R.</li>
-            <li class="footer-link" style="cursor: default; pointer-events: none;">Eustaquio Arriaga D. A.</li>
-            <li class="footer-link" style="cursor: default; pointer-events: none;">Santos Márquez J.D.</li>
-            <li class="footer-link" style="cursor: default; pointer-events: none;">Torres González M.</li>
+            <li class="footer-link footer-link--static">Diego Barbosa R.</li>
+            <li class="footer-link footer-link--static">Eustaquio Arriaga D. A.</li>
+            <li class="footer-link footer-link--static">Santos Márquez J.D.</li>
+            <li class="footer-link footer-link--static">Torres González M.</li>
           </ul>
         </div>
 
@@ -166,7 +236,8 @@
           <ul class="footer-links">
             <li><a href="index.html" class="footer-link">Inicio</a></li>
             <li><a href="download.html" class="footer-link">Descargas y Requisitos</a></li>
-            <li><a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="footer-link" target="_blank" rel="noopener noreferrer">Código Fuente (Git)</a></li>
+            <li><a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="footer-link"
+                target="_blank" rel="noopener noreferrer">Código Fuente (Git)</a></li>
           </ul>
         </div>
       </div>
@@ -175,8 +246,10 @@
         <p class="footer-copy">Facultad de Ciencias de la Computación, BUAP — Mayo 2026. Licenciatura en Ingeniería en
           Ciencias de la Computación.</p>
         <div class="footer-social">
-          <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="footer-social-link" aria-label="Repositorio en GitHub" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="footer-social-link"
+            aria-label="Repositorio en GitHub" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <path
                 d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
             </svg></a>
@@ -184,14 +257,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Toast notification for hash copy -->
-  <div class="dl-toast" id="dlToast" aria-live="polite">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-    Hash copiado al portapapeles
-  </div>
 
   <script src="app.js"></script>
 </body>

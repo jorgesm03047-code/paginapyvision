@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroAnimations();
   initScrollReveal();
   initMockupTelemetry();
+  initScrollSpy();
+  initCopyInstallCommand();
   initDownloadPage();
   initHashCopy();
   initMobileMenu();
@@ -378,6 +380,53 @@ function initMockupTelemetry() {
         drawSkeleton(false);
       }
     });
+  });
+}
+
+/**
+ * 3B. NAVBAR SCROLL SPY (Active section highlight)
+ */
+function initScrollSpy() {
+  const sections = document.querySelectorAll('section[id="features"], section[id="problem"], section[id="ods"]');
+  const navLinks = document.querySelectorAll('.nav-menu .nav-link[href^="#"], .mobile-menu-panel .mobile-nav-link[href^="#"]');
+
+  if (!sections.length || !navLinks.length || !('IntersectionObserver' in window)) return;
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === id);
+        });
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+
+  sections.forEach((sec) => spyObserver.observe(sec));
+}
+
+/**
+ * 3C. COPY INSTALL COMMAND ON DOWNLOAD PAGE
+ */
+function initCopyInstallCommand() {
+  const copyBtn = document.getElementById('copyInstallBtn');
+  const cmdEl = document.getElementById('installCmd');
+  if (!copyBtn || !cmdEl) return;
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(cmdEl.textContent.trim());
+      copyBtn.textContent = '¡Copiado!';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copiar';
+      }, 2000);
+    } catch (err) {
+      copyBtn.textContent = 'Error';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copiar';
+      }, 2000);
+    }
   });
 }
 
