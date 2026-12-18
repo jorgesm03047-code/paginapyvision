@@ -33,6 +33,12 @@
     })();
   </script>
 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -46,8 +52,10 @@
     <div class="container nav-container">
 
       <a href="index.html" class="brand-logo" aria-label="PyVision - Inicio">
-        <img src="assets/logo-pyvision.svg" alt="Logo de PyVision" class="logo-light" />
-        <img src="assets/logo-pyvision-white.svg" alt="Logo de PyVision" class="logo-dark" />
+        <img src="assets/logo-pyvision.svg" alt="Logo de PyVision" class="logo-light" width="140" height="38"
+          decoding="async" />
+        <img src="assets/logo-pyvision-white.svg" alt="Logo de PyVision" class="logo-dark" width="140" height="38"
+          decoding="async" />
       </a>
 
       <nav aria-label="Navegación principal">
@@ -442,7 +450,8 @@
         <div class="ods-layout">
           <div class="ods-intro">
             <div class="ods-brand-row">
-              <img src="assets/ods3-badge.svg" alt="ODS 3 - Salud y Bienestar" class="ods-badge-img" />
+              <img src="assets/ods3-badge.svg" alt="ODS 3 - Salud y Bienestar" class="ods-badge-img" width="120"
+                height="120" loading="lazy" decoding="async" />
               <div>
                 <h2 class="ods-heading">Alineación ODS</h2>
                 <h3 class="ods-subheading">Objetivo 3: Salud y Bienestar</h3>
@@ -495,17 +504,19 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-section">
-          <img src="assets/logo-pyvision-white.svg" alt="PyVision" class="footer-logo" />
+          <img src="assets/logo-pyvision-white.svg" alt="PyVision" class="footer-logo" width="140" height="38"
+            loading="lazy" decoding="async" />
           <p class="footer-tagline">
             Tu asistente personal de ergonomía basado en Visión por Computadora.
           </p>
           <div class="footer-institutions">
             <div class="footer-inst-item">
-              <img src="assets/buap-logo-white.png" alt="BUAP" class="footer-inst-logo footer-inst-logo--buap" />
+              <img src="assets/buap-escudo-white.svg" alt="BUAP" class="footer-inst-logo footer-inst-logo--buap"
+                width="48" height="48" loading="lazy" decoding="async" />
               <span class="footer-inst-text">Facultad de Ciencias<br />de la Computación</span>
             </div>
             <img src="assets/ods3-badge.svg" alt="ODS 3 - Salud y Bienestar"
-              class="footer-inst-logo footer-inst-logo--ods" />
+              class="footer-inst-logo footer-inst-logo--ods" width="44" height="44" loading="lazy" decoding="async" />
           </div>
         </div>
 
@@ -543,7 +554,7 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 
 </html>

@@ -432,26 +432,46 @@ function initCopyInstallCommand() {
  * 4. ADVANCED 3D TILT EFFECT (Magnetic Hover)
  */
 function init3DTiltEffect() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const tiltElements = document.querySelectorAll('.tech-card, .ui-feature-box');
 
-  tiltElements.forEach(el => {
-    el.addEventListener('mousemove', (e) => {
+  tiltElements.forEach((el) => {
+    let rafId = null;
+    let lastEvent = null;
+
+    function applyTilt() {
+      rafId = null;
+      if (!lastEvent) return;
+
       const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left; // x position within the element.
-      const y = e.clientY - rect.top;  // y position within the element.
+      const x = lastEvent.clientX - rect.left;
+      const y = lastEvent.clientY - rect.top;
 
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const tiltX = ((y - centerY) / centerY) * -5; // max rotation degrees
+      const tiltX = ((y - centerY) / centerY) * -5;
       const tiltY = ((x - centerX) / centerX) * 5;
 
       el.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02)`;
       el.style.transition = 'transform 0.1s ease';
       el.style.zIndex = '10';
+    }
+
+    el.addEventListener('mousemove', (e) => {
+      lastEvent = e;
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyTilt);
+      }
     });
 
     el.addEventListener('mouseleave', () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastEvent = null;
       el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
       el.style.transition = 'transform 0.5s var(--ease-out-smooth)';
       el.style.zIndex = '1';
