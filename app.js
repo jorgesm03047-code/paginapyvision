@@ -499,7 +499,7 @@ function initShowcaseTabs() {
  * 4. NAVBAR SCROLL SPY
  */
 function initScrollSpy() {
-  const sections = document.querySelectorAll('section[id="interface"], section[id="features"], section[id="problem"], section[id="ods"]');
+  const sections = document.querySelectorAll('section[id="hero"], section[id="interface"], section[id="features"], section[id="problem"], section[id="ods"]');
   const navLinks = document.querySelectorAll('.nav-menu .nav-link[href^="#"], .mobile-menu-panel .mobile-nav-link[href^="#"]');
 
   if (!sections.length || !navLinks.length || !('IntersectionObserver' in window)) return;
@@ -522,23 +522,29 @@ function initScrollSpy() {
  * 5. COPIAR COMANDOS DE INSTALACIÓN (download.html)
  */
 function initCopyInstallCommand() {
-  const copyBtn = document.getElementById('copyInstallBtn');
-  const cmdEl = document.getElementById('installCmd');
-  if (!copyBtn || !cmdEl) return;
+  const pairs = [
+    { btn: document.getElementById('copyInstallBtn'), text: () => document.getElementById('installCmd')?.textContent.trim() },
+    { btn: document.getElementById('heroCopyBtn'), text: () => 'git clone https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales.git' }
+  ];
 
-  copyBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(cmdEl.textContent.trim());
-      copyBtn.textContent = 'Copiado';
-      setTimeout(() => {
-        copyBtn.textContent = 'Copiar';
-      }, 2000);
-    } catch (err) {
-      copyBtn.textContent = 'Error';
-      setTimeout(() => {
-        copyBtn.textContent = 'Copiar';
-      }, 2000);
-    }
+  pairs.forEach(({ btn, text }) => {
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      const value = text();
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = 'Copiado';
+        setTimeout(() => {
+          btn.textContent = 'Copiar';
+        }, 2000);
+      } catch (err) {
+        btn.textContent = 'Error';
+        setTimeout(() => {
+          btn.textContent = 'Copiar';
+        }, 2000);
+      }
+    });
   });
 }
 
@@ -607,7 +613,7 @@ function initMobileMenu() {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 768 && panel.classList.contains('active')) {
+    if (window.innerWidth > 900 && panel.classList.contains('active')) {
       closeMenu(false);
     }
   });

@@ -52,7 +52,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- Stylesheets -->
@@ -63,27 +64,36 @@
 
   <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- ================================================================
-       HEADER / NAVBAR
-       ================================================================ -->
-  <header class="site-header" id="siteHeader">
-    <div class="container nav-container">
+  <div class="app-shell">
 
-      <a href="index.html" class="brand-logo" aria-label="PyVision, inicio">
-        <img src="assets/logo-pyvision.svg" alt="Logo de PyVision" class="logo-light" width="140" height="36"
-          decoding="async" />
-        <img src="assets/logo-pyvision-white.svg" alt="Logo de PyVision" class="logo-dark" width="140" height="36"
-          decoding="async" />
-      </a>
+    <!-- ================================================================
+         SIDEBAR IZQUIERDA (ESCRITORIO) / TOPBAR (MÓVIL)
+         ================================================================ -->
+    <header class="site-header" id="siteHeader">
+      <div class="nav-container">
+        <div class="sidebar-top">
+          <a href="index.html" class="brand-logo" aria-label="PyVision, inicio">
+            <img src="assets/logo-pyvision.svg" alt="Logo de PyVision" class="logo-light" width="136" height="32"
+              decoding="async" />
+            <img src="assets/logo-pyvision-white.svg" alt="Logo de PyVision" class="logo-dark" width="136" height="32"
+              decoding="async" />
+          </a>
 
-      <nav aria-label="Navegación principal">
-        <ul class="nav-menu" id="navMenu">
-          <li><a href="#interface" class="nav-link">Interfaz</a></li>
-          <li><a href="#features" class="nav-link">Características</a></li>
-          <li><a href="#problem" class="nav-link">Problemática</a></li>
-          <li><a href="#ods" class="nav-link">ODS 3</a></li>
-          <li><a href="download.html" class="nav-link">Descargar</a></li>
-          <li>
+          <nav aria-label="Navegación principal">
+            <ul class="nav-menu" id="navMenu">
+              <li><a href="#hero" class="nav-link active">Inicio</a></li>
+              <li><a href="#interface" class="nav-link">Interfaz</a></li>
+              <li><a href="#features" class="nav-link">Características</a></li>
+              <li><a href="#problem" class="nav-link">Problemática</a></li>
+              <li><a href="#ods" class="nav-link">ODS 3</a></li>
+              <li><a href="download.html" class="nav-link">Descargar</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-controls">
+            <span class="sidebar-theme-label">Tema</span>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro u oscuro"
               aria-pressed="false">
               <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -103,483 +113,490 @@
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
               </svg>
             </button>
-          </li>
-          <li>
-            <a href="download.html" class="btn-primary" id="navCta">Obtener PyVision</a>
-          </li>
-        </ul>
-      </nav>
+          </div>
+          <a href="download.html" class="btn-primary btn-primary--block" id="navCta">Obtener PyVision</a>
+        </div>
 
-      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú"
-        aria-expanded="false" aria-controls="mobileMenuPanel">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú"
+          aria-expanded="false" aria-controls="mobileMenuPanel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu Overlay & Panel -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
+    <nav class="mobile-menu-panel" id="mobileMenuPanel" aria-label="Menú móvil" aria-hidden="true">
+      <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
           stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
+      <a href="#hero" class="mobile-nav-link">Inicio</a>
+      <a href="#interface" class="mobile-nav-link">Interfaz</a>
+      <a href="#features" class="mobile-nav-link">Características</a>
+      <a href="#problem" class="mobile-nav-link">Problemática</a>
+      <a href="#ods" class="mobile-nav-link">ODS 3</a>
+      <a href="download.html" class="mobile-nav-link">Descargar</a>
+      <div class="mobile-nav-divider"></div>
+      <div class="mobile-theme-toggle-row">
+        <span>Cambiar tema</span>
+        <button type="button" class="theme-toggle" id="mobileThemeToggle" aria-label="Cambiar tema claro u oscuro"
+          aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+      <a href="download.html" class="btn-primary mobile-nav-cta">Obtener PyVision</a>
+    </nav>
 
+    <!-- ================================================================
+         COLUMNA PRINCIPAL
+         ================================================================ -->
+    <div class="page-column">
+      <main id="mainContent">
+
+        <!-- SECCIÓN 1: HERO + VISOR UNIFICADO -->
+        <section class="hero-section" id="hero">
+          <div class="section-inner">
+            <div class="hero-top">
+              <div class="hero-badges">
+                <span class="mono-pill">Python</span>
+                <span class="mono-pill">MediaPipe</span>
+                <span class="mono-pill">PySide6</span>
+                <span class="mono-pill">ODS 3</span>
+              </div>
+
+              <h1 class="hero-title">
+                Corrección postural en tiempo real con tu cámara web.
+              </h1>
+
+              <p class="hero-lead">
+                PyVision analiza la alineación de tu cuello y hombros de forma local mientras estudias o programas.
+                Detecta encorvamiento sostenido, emite alertas discretas y propone pausas activas sin sensores
+                corporales.
+              </p>
+
+              <div class="hero-command-bar">
+                <div class="install-strip">
+                  <code class="install-strip-code"
+                    id="heroCloneCmd"><span class="install-strip-prompt">$</span>git clone https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales.git</code>
+                  <button type="button" class="install-copy-btn" id="heroCopyBtn"
+                    aria-label="Copiar comando git clone">Copiar</button>
+                </div>
+                <a href="download.html" class="btn-primary">Descargar PyVision</a>
+              </div>
+            </div>
+
+            <!-- Visor enmarcado unificado: Simulador interactivo + Capturas reales PySide6 -->
+            <div class="product-stage">
+              <div class="stage-toolbar">
+                <div class="stage-tabs" role="tablist" aria-label="Vistas interactivas de PyVision">
+                  <button type="button" class="showcase-tab active" role="tab" aria-selected="true"
+                    aria-controls="panel-simulador" id="tab-simulador" data-screen="simulador">
+                    Simulador en vivo
+                  </button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+                    aria-controls="panel-correcto" id="tab-correcto" data-screen="correcto">
+                    Monitoreo PySide6
+                  </button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+                    aria-controls="panel-alerta" id="tab-alerta" data-screen="alerta">
+                    Detección de alerta
+                  </button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+                    aria-controls="panel-estadisticas" id="tab-estadisticas" data-screen="estadisticas">
+                    Estadísticas
+                  </button>
+                </div>
+                <a href="https://youtu.be/Mor66PTG8VI" class="stage-ext-link" target="_blank"
+                  rel="noopener noreferrer">
+                  Ver demo en YouTube
+                </a>
+              </div>
+
+              <!-- Panel 1: Simulador biomecánico continuo -->
+              <div class="showcase-panel active" id="panel-simulador" role="tabpanel" aria-labelledby="tab-simulador">
+                <div class="sim-layout">
+                  <div class="monitor-stage">
+                    <canvas id="poseCanvas" class="pose-mesh-canvas" role="img"
+                      aria-label="Simulación interactiva de detección de eje cervical y hombros con MediaPipe"></canvas>
+                  </div>
+                  <div class="sim-sidebar">
+                    <div class="sim-readouts">
+                      <div class="readout-cell">
+                        <div class="readout-key">Estado actual</div>
+                        <span class="monitor-status" id="postureStatus" data-state="posture" aria-live="polite">Postura
+                          alineada</span>
+                      </div>
+                      <div class="readout-cell">
+                        <div class="readout-key">Desviación cervical</div>
+                        <div class="readout-val" id="angleReadout">3°</div>
+                      </div>
+                      <div class="readout-cell">
+                        <div class="readout-key">Eje de hombros</div>
+                        <div class="readout-val" id="shoulderReadout">Nivelado</div>
+                      </div>
+                    </div>
+
+                    <div class="monitor-controls" role="group" aria-label="Modos de simulación postural">
+                      <button type="button" class="control-btn active" data-mode="posture"
+                        aria-pressed="true">Monitoreo</button>
+                      <button type="button" class="control-btn" data-mode="mesh" aria-pressed="false">Malla
+                        MediaPipe</button>
+                      <button type="button" class="control-btn" data-mode="alert" aria-pressed="false">Simular
+                        alerta</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Captura real Monitoreo correcto -->
+              <figure class="showcase-panel" id="panel-correcto" role="tabpanel" aria-labelledby="tab-correcto">
+                <div class="stage-image-wrap">
+                  <img src="assets/screen-monitoreo-correcto.jpg"
+                    alt="Captura real de PyVision mostrando postura correcta, cámara con ejes MediaPipe, lista de tareas y temporizador Pomodoro"
+                    width="1440" height="774" loading="lazy" decoding="async" />
+                </div>
+                <figcaption class="stage-caption">
+                  Panel principal en estado <strong>Correcta</strong>: seguimiento de puntos clave sobre la cámara web,
+                  contador de racha, lista de tareas y ciclo de enfoque activo.
+                </figcaption>
+              </figure>
+
+              <!-- Panel 3: Captura real Detección de alerta -->
+              <figure class="showcase-panel" id="panel-alerta" role="tabpanel" aria-labelledby="tab-alerta">
+                <div class="stage-image-wrap">
+                  <img src="assets/screen-monitoreo-alerta.jpg"
+                    alt="Captura real de PyVision en estado de Alerta al detectar inclinación de cabeza y hombros"
+                    width="1440" height="774" loading="lazy" decoding="async" />
+                </div>
+                <figcaption class="stage-caption">
+                  Estado <strong>Alerta</strong>: cuando la inclinación se sostiene más allá del umbral configurado, la
+                  barra superior avisa visualmente sin interrumpir tus ventanas de trabajo.
+                </figcaption>
+              </figure>
+
+              <!-- Panel 4: Captura real Estadísticas -->
+              <figure class="showcase-panel" id="panel-estadisticas" role="tabpanel" aria-labelledby="tab-estadisticas">
+                <div class="stage-image-wrap">
+                  <img src="assets/screen-estadisticas.jpg"
+                    alt="Captura real de la vista Estadísticas de PyVision con mapa de calor anual, gráfica de dona y tendencia de postura"
+                    width="1440" height="774" loading="lazy" decoding="async" />
+                </div>
+                <figcaption class="stage-caption">
+                  Vista <strong>Estadísticas</strong>: mapa de calor anual de hábitos posturales, proporción diaria de
+                  buena postura y tendencia histórica por sesión.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: MÓDULOS DE LA INTERFAZ PYSIDE6 -->
+        <section class="arch-section arch-section--tinted" id="interface">
+          <div class="section-inner">
+            <div class="section-head" data-reveal>
+              <span class="section-kicker">Aplicación de escritorio en PySide6</span>
+              <h2 class="section-title">Cuatro módulos integrados en un solo entorno</h2>
+              <p class="section-lead">
+                Equilibra salud postural y productividad sin cambiar de ventana: temporizador, visión artificial,
+                objetivos diarios y calibración personalizada.
+              </p>
+            </div>
+
+            <div class="modules-grid" data-reveal>
+              <article class="module-cell">
+                <h3>Sesión de enfoque</h3>
+                <p>Temporizador inspirado en la técnica Pomodoro con intervalos configurables de trabajo y descanso.</p>
+              </article>
+              <article class="module-cell">
+                <h3>Monitoreo en tiempo real</h3>
+                <p>Visualización de ejes posturales de MediaPipe directamente sobre el video de tu cámara.</p>
+              </article>
+              <article class="module-cell">
+                <h3>Gestión de tareas</h3>
+                <p>Lista de objetivos académicos o laborales integrada junto al seguimiento de postura.</p>
+              </article>
+              <article class="module-cell">
+                <h3>Calibración y preferencias</h3>
+                <p>Ajuste de alertas, sensibilidad postural y tiempos de pausa según tu estación de trabajo.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 3: CARACTERÍSTICAS PRINCIPALES (SPLIT ARQUITECTÓNICO) -->
+        <section class="arch-section" id="features">
+          <div class="section-inner split-layout">
+            <div class="section-head" data-reveal>
+              <span class="section-kicker">Cómo funciona</span>
+              <h2 class="section-title">Diseñado para jornadas largas frente a la pantalla</h2>
+              <p class="section-lead">
+                En lugar de muebles costosos o correctores físicos incómodos, PyVision trabaja en segundo plano para
+                reentrenar la memoria muscular con retroalimentación oportuna.
+              </p>
+            </div>
+
+            <div class="arch-grid" data-reveal>
+              <article class="arch-cell">
+                <div class="arch-cell-head">
+                  <svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                  <h3>Detección no invasiva</h3>
+                </div>
+                <p>
+                  Cero sensores corporales ni hardware adicional. Solo requiere una cámara web estándar y procesa cada
+                  fotograma localmente en memoria.
+                </p>
+              </article>
+
+              <article class="arch-cell">
+                <div class="arch-cell-head">
+                  <svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                  <h3>Alertas inteligentes</h3>
+                </div>
+                <p>
+                  Notificaciones calibradas para avisar únicamente cuando la mala postura es sostenida, evitando falsos
+                  positivos por movimientos naturales.
+                </p>
+              </article>
+
+              <article class="arch-cell">
+                <div class="arch-cell-head">
+                  <svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                  <h3>Pausas activas y ergonómicas</h3>
+                </div>
+                <p>
+                  Al concluir cada bloque de trabajo, el software alterna a descanso y sugiere estiramientos breves para
+                  aliviar la carga cervical y lumbar.
+                </p>
+              </article>
+
+              <article class="arch-cell">
+                <div class="arch-cell-head">
+                  <svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                  </svg>
+                  <h3>Historial y métricas</h3>
+                </div>
+                <p>
+                  Registra tus sesiones en gráficas diarias y tendencias históricas para comprobar cómo mejoran tus
+                  hábitos posturales semana a semana.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 4: PROBLEMÁTICA ERGONÓMICA -->
+        <section class="arch-section arch-section--tinted" id="problem">
+          <div class="section-inner split-layout">
+            <div class="problem-copy" data-reveal>
+              <span class="section-kicker">Contexto ergonómico</span>
+              <h2 class="section-title">Problemática y justificación</h2>
+              <p>
+                En México, entre el <strong>25% y el 30%</strong> de la población ocupada trabaja frente a una
+                computadora, mientras que <strong>más del 85%</strong> de los estudiantes universitarios la utilizan
+                entre 4 y 5 horas diarias sin hábitos posturales adecuados.
+              </p>
+              <p class="problem-callout">
+                Esta acumulación de estrés físico genera dolor crónico en cuello y columna, reduce la concentración y
+                afecta directamente el rendimiento cognitivo.
+              </p>
+            </div>
+
+            <div class="tension-sheet" data-reveal>
+              <h3>Distribución de la tensión física diaria</h3>
+              <p class="tension-sheet-sub">Peso relativo de los factores de riesgo ergonómico en jornadas de escritorio:
+              </p>
+
+              <div class="tension-list">
+                <div>
+                  <div class="tension-row-head">
+                    <span class="tension-name">Postura</span>
+                    <span class="tension-pct tension-pct--primary">50%</span>
+                  </div>
+                  <div class="tension-track" aria-hidden="true">
+                    <div class="tension-fill tension-fill--primary"></div>
+                  </div>
+                  <p class="tension-note">Mitad del impacto total de riesgo ergonómico.</p>
+                </div>
+
+                <div>
+                  <div class="tension-row-head">
+                    <span class="tension-name">Duración</span>
+                    <span class="tension-pct tension-pct--info">33%</span>
+                  </div>
+                  <div class="tension-track" aria-hidden="true">
+                    <div class="tension-fill tension-fill--info"></div>
+                  </div>
+                  <p class="tension-note">Derivado del tiempo prolongado de exposición continua.</p>
+                </div>
+
+                <div>
+                  <div class="tension-row-head">
+                    <span class="tension-name">Fuerza y frecuencia</span>
+                    <span class="tension-pct tension-pct--warn">17%</span>
+                  </div>
+                  <div class="tension-track" aria-hidden="true">
+                    <div class="tension-fill tension-fill--warn"></div>
+                  </div>
+                  <p class="tension-note">Movimientos repetitivos y carga restante.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 5: ALINEACIÓN ODS 3 -->
+        <section class="arch-section" id="ods">
+          <div class="section-inner split-layout" data-reveal>
+            <div>
+              <div class="ods-brand-row">
+                <img src="assets/ods3-badge.svg" alt="Insignia del ODS 3, Salud y Bienestar" class="ods-badge-img"
+                  width="80" height="80" loading="lazy" decoding="async" />
+                <div>
+                  <h2 class="ods-heading">Alineación ODS</h2>
+                  <h3 class="ods-subheading">Objetivo 3: Salud y Bienestar</h3>
+                </div>
+              </div>
+              <p class="ods-description">
+                PyVision se vincula con el ODS 3 de la ONU, atendiendo problemáticas preventivas de salud física y
+                mental en entornos académicos y profesionales.
+              </p>
+            </div>
+
+            <div>
+              <table class="ods-table">
+                <thead>
+                  <tr>
+                    <th>Meta ONU</th>
+                    <th>Descripción ODS</th>
+                    <th>Vínculo directo con PyVision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Meta ONU" class="ods-meta-cell">3.4</td>
+                    <td data-label="Descripción ODS">Reducir la mortalidad prematura y promover la salud mental y el
+                      bienestar.</td>
+                    <td data-label="Vínculo con PyVision">Combate el estrés académico, la fatiga y la ansiedad mediante
+                      recordatorios de descanso activo y pausas de estiramiento.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Meta ONU" class="ods-meta-cell">3.d</td>
+                    <td data-label="Descripción ODS">Reforzar la alerta temprana y la reducción de riesgos para la salud
+                      a nivel global.</td>
+                    <td data-label="Vínculo con PyVision">Actúa como un monitor preventivo que detecta posturas de
+                      riesgo físico en tiempo real antes de que se conviertan en lesiones crónicas de columna.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ================================================================
+           FOOTER INSTITUCIONAL
+           ================================================================ -->
+      <footer class="site-footer" id="footer">
+        <div class="section-inner">
+          <div class="footer-grid">
+            <div class="footer-brand-section">
+              <img src="assets/logo-pyvision-white.svg" alt="PyVision" class="footer-logo" width="136" height="34"
+                loading="lazy" decoding="async" />
+              <p class="footer-tagline">
+                Asistente personal de ergonomía basado en visión por computadora.
+              </p>
+              <div class="footer-institutions">
+                <div class="footer-inst-item">
+                  <img src="assets/buap-logo-white.png" alt="Escudo de la BUAP"
+                    class="footer-inst-logo footer-inst-logo--buap" width="48" height="48" loading="lazy"
+                    decoding="async" />
+                  <span class="footer-inst-text">Facultad de Ciencias<br />de la Computación</span>
+                </div>
+                <img src="assets/ods3-badge.svg" alt="ODS 3, Salud y Bienestar"
+                  class="footer-inst-logo footer-inst-logo--ods" width="42" height="42" loading="lazy"
+                  decoding="async" />
+              </div>
+            </div>
+
+            <div>
+              <div class="footer-col-title">Desarrolladores (BUAP)</div>
+              <ul class="footer-links">
+                <li class="footer-link--static">Diego Barbosa R.</li>
+                <li class="footer-link--static">Eustaquio Arriaga D. A.</li>
+                <li class="footer-link--static">Santos Márquez J.D.</li>
+                <li class="footer-link--static">Torres González M.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="footer-col-title">Enlaces</div>
+              <ul class="footer-links">
+                <li><a href="index.html" class="footer-link">Inicio</a></li>
+                <li><a href="download.html" class="footer-link">Descargas y requisitos</a></li>
+                <li><a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="footer-link"
+                    target="_blank" rel="noopener noreferrer">Código fuente en GitHub</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p class="footer-copy">Facultad de Ciencias de la Computación, BUAP, Mayo 2026. Licenciatura en Ingeniería
+              en Ciencias de la Computación.</p>
+            <div class="footer-social">
+              <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="footer-social-link"
+                aria-label="Repositorio en GitHub" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg></a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
-  </header>
 
-  <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
-
-  <!-- Mobile Menu Panel -->
-  <nav class="mobile-menu-panel" id="mobileMenuPanel" aria-label="Menú móvil" aria-hidden="true">
-    <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-        stroke-linecap="round" aria-hidden="true">
-        <line x1="18" y1="6" x2="6" y2="18" />
-        <line x1="6" y1="6" x2="18" y2="18" />
-      </svg>
-    </button>
-    <a href="#interface" class="mobile-nav-link">Interfaz</a>
-    <a href="#features" class="mobile-nav-link">Características</a>
-    <a href="#problem" class="mobile-nav-link">Problemática</a>
-    <a href="#ods" class="mobile-nav-link">ODS 3</a>
-    <a href="download.html" class="mobile-nav-link">Descargar</a>
-    <div class="mobile-nav-divider"></div>
-    <div class="mobile-theme-toggle-row">
-      <span>Cambiar tema</span>
-      <button type="button" class="theme-toggle" id="mobileThemeToggle" aria-label="Cambiar tema claro u oscuro"
-        aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="5" />
-          <line x1="12" y1="1" x2="12" y2="3" />
-          <line x1="12" y1="21" x2="12" y2="23" />
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-          <line x1="1" y1="12" x2="3" y2="12" />
-          <line x1="21" y1="12" x2="23" y2="12" />
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-        </svg>
-      </button>
-    </div>
-    <a href="download.html" class="btn-primary mobile-nav-cta">Obtener PyVision</a>
-  </nav>
-
-  <main id="mainContent">
-
-    <!-- ================================================================
-         SECCIÓN 1: HERO + VISOR BIOMECÁNICO
-         ================================================================ -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-grid">
-
-        <div class="hero-left">
-          <div class="hero-meta">
-            <span class="spec-tag">Python</span>
-            <span class="spec-tag">MediaPipe</span>
-            <span class="spec-tag">PySide6</span>
-            <span class="spec-tag">ODS 3</span>
-          </div>
-
-          <h1 class="hero-title">
-            Corrección postural en tiempo real con tu cámara web
-          </h1>
-
-          <p class="hero-lead">
-            PyVision analiza la alineación de tu cuello y hombros de forma local mientras estudias o programas. Cuando
-            detecta encorvamiento sostenido, emite alertas discretas y propone pausas activas sin sensores corporales.
-          </p>
-
-          <div class="hero-actions">
-            <a href="download.html" class="btn-primary">Descargar PyVision</a>
-            <a href="#interface" class="btn-secondary">Ver interfaz real</a>
-          </div>
-        </div>
-
-        <!-- Visor biomecánico interactivo (sin ventana falsa de macOS) -->
-        <div class="monitor-panel">
-          <div class="monitor-header">
-            <span class="monitor-label">Simulador de eje postural</span>
-            <span class="monitor-status" id="postureStatus" data-state="posture" aria-live="polite">Postura
-              alineada</span>
-          </div>
-
-          <div class="monitor-stage">
-            <canvas id="poseCanvas" class="pose-mesh-canvas" role="img"
-              aria-label="Simulación interactiva de detección de eje cervical y hombros con MediaPipe"></canvas>
-          </div>
-
-          <div class="monitor-readouts">
-            <div class="readout-cell">
-              <div class="readout-key">Desviación cervical</div>
-              <div class="readout-val" id="angleReadout">3°</div>
-            </div>
-            <div class="readout-cell">
-              <div class="readout-key">Eje de hombros</div>
-              <div class="readout-val" id="shoulderReadout">Nivelado</div>
-            </div>
-            <div class="readout-cell">
-              <div class="readout-key">Procesamiento</div>
-              <div class="readout-val">Local (CPU)</div>
-            </div>
-          </div>
-
-          <div class="monitor-controls" role="group" aria-label="Modos de simulación postural">
-            <button type="button" class="control-btn active" data-mode="posture" aria-pressed="true">Monitoreo</button>
-            <button type="button" class="control-btn" data-mode="mesh" aria-pressed="false">Malla MediaPipe</button>
-            <button type="button" class="control-btn" data-mode="alert" aria-pressed="false">Simular alerta</button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECCIÓN 2: INTERFAZ REAL EN PYSIDE6
-         ================================================================ -->
-    <section class="section-block section-block--muted" id="interface">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <span class="section-kicker">Aplicación de escritorio en PySide6</span>
-          <h2 class="section-title">La interfaz real en funcionamiento</h2>
-          <p class="section-lead">
-            Capturas directas de PyVision ejecutándose en escritorio: monitoreo de postura en vivo, alertas por
-            inclinación, temporizador Pomodoro, gestor de tareas y analíticas diarias.
-          </p>
-        </div>
-
-        <div class="showcase-frame" data-reveal>
-          <div class="showcase-toolbar">
-            <div class="showcase-tabs" role="tablist" aria-label="Vistas de la aplicación PyVision">
-              <button type="button" class="showcase-tab active" role="tab" aria-selected="true"
-                aria-controls="panel-correcto" id="tab-correcto" data-screen="correcto">
-                Monitoreo correcto
-              </button>
-              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="panel-alerta"
-                id="tab-alerta" data-screen="alerta">
-                Detección de alerta
-              </button>
-              <button type="button" class="showcase-tab" role="tab" aria-selected="false"
-                aria-controls="panel-estadisticas" id="tab-estadisticas" data-screen="estadisticas">
-                Estadísticas de progreso
-              </button>
-            </div>
-            <a href="https://youtu.be/Mor66PTG8VI" class="showcase-video-link" target="_blank"
-              rel="noopener noreferrer">
-              Ver demostración en YouTube
-            </a>
-          </div>
-
-          <div class="showcase-viewport">
-            <figure class="showcase-panel active" id="panel-correcto" role="tabpanel" aria-labelledby="tab-correcto">
-              <img src="assets/screen-monitoreo-correcto.jpg"
-                alt="Captura real de PyVision mostrando postura correcta, cámara con ejes MediaPipe, lista de tareas y temporizador Pomodoro"
-                width="1440" height="774" loading="lazy" decoding="async" />
-              <figcaption class="showcase-caption">
-                Panel principal en estado <strong>Correcta</strong>: seguimiento de puntos clave sobre la cámara web,
-                contador de racha, lista de tareas y ciclo de enfoque activo.
-              </figcaption>
-            </figure>
-
-            <figure class="showcase-panel" id="panel-alerta" role="tabpanel" aria-labelledby="tab-alerta">
-              <img src="assets/screen-monitoreo-alerta.jpg"
-                alt="Captura real de PyVision en estado de Alerta al detectar inclinación de cabeza y hombros"
-                width="1440" height="774" loading="lazy" decoding="async" />
-              <figcaption class="showcase-caption">
-                Estado <strong>Alerta</strong>: cuando la inclinación se sostiene más allá del umbral configurado, la
-                barra superior avisa visualmente sin interrumpir tus ventanas de trabajo.
-              </figcaption>
-            </figure>
-
-            <figure class="showcase-panel" id="panel-estadisticas" role="tabpanel" aria-labelledby="tab-estadisticas">
-              <img src="assets/screen-estadisticas.jpg"
-                alt="Captura real de la vista Estadísticas de PyVision con mapa de calor anual, gráfica de dona y tendencia de postura"
-                width="1440" height="774" loading="lazy" decoding="async" />
-              <figcaption class="showcase-caption">
-                Vista <strong>Estadísticas</strong>: mapa de calor anual de hábitos posturales, proporción diaria de
-                buena postura y tendencia histórica por sesión.
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="modules-list" data-reveal>
-          <div class="module-item">
-            <h3>Sesión de enfoque</h3>
-            <p>Temporizador inspirado en la técnica Pomodoro con intervalos configurables de trabajo y descanso.</p>
-          </div>
-          <div class="module-item">
-            <h3>Monitoreo en tiempo real</h3>
-            <p>Visualización de ejes posturales de MediaPipe directamente sobre el video de tu cámara.</p>
-          </div>
-          <div class="module-item">
-            <h3>Gestión de tareas</h3>
-            <p>Lista de objetivos académicos o laborales integrada junto al seguimiento de postura.</p>
-          </div>
-          <div class="module-item">
-            <h3>Calibración y preferencias</h3>
-            <p>Ajuste de alertas, sensibilidad postural y tiempos de pausa según tu estación de trabajo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECCIÓN 3: CARACTERÍSTICAS PRINCIPALES
-         ================================================================ -->
-    <section class="section-block" id="features">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <span class="section-kicker">Cómo funciona</span>
-          <h2 class="section-title">Diseñado para jornadas largas frente a la pantalla</h2>
-          <p class="section-lead">
-            En lugar de muebles costosos o correctores físicos incómodos, PyVision trabaja en segundo plano para
-            reentrenar la memoria muscular con retroalimentación oportuna.
-          </p>
-        </div>
-
-        <div class="specs-grid" data-reveal>
-          <article class="spec-cell">
-            <div class="spec-cell-head">
-              <svg class="spec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
-              <h3>Detección no invasiva</h3>
-            </div>
-            <p>
-              Cero sensores corporales ni hardware adicional. Solo requiere una cámara web estándar integrada o externa
-              y procesa cada fotograma localmente en memoria.
-            </p>
-          </article>
-
-          <article class="spec-cell">
-            <div class="spec-cell-head">
-              <svg class="spec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-              </svg>
-              <h3>Alertas inteligentes</h3>
-            </div>
-            <p>
-              Notificaciones calibradas para avisar únicamente cuando la mala postura es sostenida, evitando falsos
-              positivos por movimientos naturales al escribir o leer.
-            </p>
-          </article>
-
-          <article class="spec-cell">
-            <div class="spec-cell-head">
-              <svg class="spec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-              </svg>
-              <h3>Pausas activas y ergonómicas</h3>
-            </div>
-            <p>
-              Al concluir cada bloque de trabajo, el software alterna automáticamente a descanso y sugiere estiramientos
-              breves para aliviar la carga cervical y lumbar.
-            </p>
-          </article>
-
-          <article class="spec-cell">
-            <div class="spec-cell-head">
-              <svg class="spec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="18" y1="20" x2="18" y2="10" />
-                <line x1="12" y1="20" x2="12" y2="4" />
-                <line x1="6" y1="20" x2="6" y2="14" />
-              </svg>
-              <h3>Historial y métricas de progreso</h3>
-            </div>
-            <p>
-              Registra tus sesiones en gráficas diarias y tendencias históricas para comprobar cómo mejoran tus hábitos
-              posturales semana a semana.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECCIÓN 4: PROBLEMÁTICA Y JUSTIFICACIÓN ERGONÓMICA
-         ================================================================ -->
-    <section class="section-block section-block--muted" id="problem">
-      <div class="container">
-        <div class="problem-layout">
-          <div class="problem-copy" data-reveal>
-            <span class="section-kicker">Contexto ergonómico</span>
-            <h2 class="section-title">Problemática y justificación</h2>
-            <p>
-              En México, entre el <strong>25% y el 30%</strong> de la población ocupada trabaja frente a una
-              computadora, mientras que <strong>más del 85%</strong> de los estudiantes universitarios la utilizan entre
-              4 y 5 horas diarias sin hábitos posturales adecuados.
-            </p>
-            <p class="problem-summary">
-              Esta acumulación de estrés físico no solo genera dolor crónico en cuello y columna, sino que reduce la
-              concentración, eleva la fatiga y afecta directamente el rendimiento cognitivo.
-            </p>
-          </div>
-
-          <div class="tension-sheet" data-reveal>
-            <h3>Distribución de la tensión física diaria</h3>
-            <p class="tension-sheet-sub">Peso relativo de los factores de riesgo ergonómico en jornadas de escritorio:</p>
-
-            <div class="tension-list">
-              <div>
-                <div class="tension-row-head">
-                  <span class="tension-name">Postura</span>
-                  <span class="tension-pct tension-pct--primary">50%</span>
-                </div>
-                <div class="tension-track" aria-hidden="true">
-                  <div class="tension-fill tension-fill--primary"></div>
-                </div>
-                <p class="tension-note">Mitad del impacto total de riesgo ergonómico.</p>
-              </div>
-
-              <div>
-                <div class="tension-row-head">
-                  <span class="tension-name">Duración</span>
-                  <span class="tension-pct tension-pct--info">33%</span>
-                </div>
-                <div class="tension-track" aria-hidden="true">
-                  <div class="tension-fill tension-fill--info"></div>
-                </div>
-                <p class="tension-note">Derivado del tiempo prolongado de exposición continua.</p>
-              </div>
-
-              <div>
-                <div class="tension-row-head">
-                  <span class="tension-name">Fuerza y frecuencia</span>
-                  <span class="tension-pct tension-pct--warn">17%</span>
-                </div>
-                <div class="tension-track" aria-hidden="true">
-                  <div class="tension-fill tension-fill--warn"></div>
-                </div>
-                <p class="tension-note">Movimientos repetitivos y carga restante.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECCIÓN 5: ALINEACIÓN ODS 3
-         ================================================================ -->
-    <section class="section-block" id="ods">
-      <div class="container">
-        <div class="ods-layout" data-reveal>
-          <div>
-            <div class="ods-brand-row">
-              <img src="assets/ods3-badge.svg" alt="Insignia del ODS 3, Salud y Bienestar" class="ods-badge-img"
-                width="88" height="88" loading="lazy" decoding="async" />
-              <div>
-                <h2 class="ods-heading">Alineación ODS</h2>
-                <h3 class="ods-subheading">Objetivo 3: Salud y Bienestar</h3>
-              </div>
-            </div>
-            <p class="ods-description">
-              PyVision se vincula con el ODS 3 de la ONU, atendiendo problemáticas preventivas de salud física y mental
-              en entornos académicos y profesionales.
-            </p>
-          </div>
-
-          <div>
-            <table class="ods-table">
-              <thead>
-                <tr>
-                  <th>Meta ONU</th>
-                  <th>Descripción ODS</th>
-                  <th>Vínculo directo con PyVision</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-label="Meta ONU" class="ods-meta-cell">3.4</td>
-                  <td data-label="Descripción ODS">Reducir la mortalidad prematura y promover la salud mental y el
-                    bienestar.</td>
-                  <td data-label="Vínculo con PyVision">Combate el estrés académico, la fatiga y la ansiedad mediante
-                    recordatorios de descanso activo y pausas de estiramiento.</td>
-                </tr>
-                <tr>
-                  <td data-label="Meta ONU" class="ods-meta-cell">3.d</td>
-                  <td data-label="Descripción ODS">Reforzar la alerta temprana y la reducción de riesgos para la salud a
-                    nivel global.</td>
-                  <td data-label="Vínculo con PyVision">Actúa como un monitor preventivo que detecta posturas de riesgo
-                    físico en tiempo real antes de que se conviertan en lesiones crónicas de columna.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ================================================================
-       FOOTER INSTITUCIONAL
-       ================================================================ -->
-  <footer class="site-footer" id="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand-section">
-          <img src="assets/logo-pyvision-white.svg" alt="PyVision" class="footer-logo" width="140" height="36"
-            loading="lazy" decoding="async" />
-          <p class="footer-tagline">
-            Asistente personal de ergonomía basado en visión por computadora.
-          </p>
-          <div class="footer-institutions">
-            <div class="footer-inst-item">
-              <img src="assets/buap-logo-white.png" alt="Escudo de la BUAP"
-                class="footer-inst-logo footer-inst-logo--buap" width="48" height="48" loading="lazy"
-                decoding="async" />
-              <span class="footer-inst-text">Facultad de Ciencias<br />de la Computación</span>
-            </div>
-            <img src="assets/ods3-badge.svg" alt="ODS 3, Salud y Bienestar"
-              class="footer-inst-logo footer-inst-logo--ods" width="42" height="42" loading="lazy" decoding="async" />
-          </div>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Desarrolladores (BUAP)</div>
-          <ul class="footer-links">
-            <li class="footer-link--static">Diego Barbosa R.</li>
-            <li class="footer-link--static">Eustaquio Arriaga D. A.</li>
-            <li class="footer-link--static">Santos Márquez J.D.</li>
-            <li class="footer-link--static">Torres González M.</li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Enlaces</div>
-          <ul class="footer-links">
-            <li><a href="index.html" class="footer-link">Inicio</a></li>
-            <li><a href="download.html" class="footer-link">Descargas y requisitos</a></li>
-            <li><a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="footer-link"
-                target="_blank" rel="noopener noreferrer">Código fuente en GitHub</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-copy">Facultad de Ciencias de la Computación, BUAP, Mayo 2026. Licenciatura en Ingeniería en
-          Ciencias de la Computación.</p>
-        <div class="footer-social">
-          <a href="https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales" class="footer-social-link"
-            aria-label="Repositorio en GitHub" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-            </svg></a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  </div>
 
   <script src="app.js" defer></script>
 </body>
