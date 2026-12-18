@@ -308,7 +308,7 @@ function initPostureSimulator() {
       lerp(okRgb[2], meshRgb[2], state.meshT)
     ];
     const strokeColor = mixRgb(baseStroke, alertRgb, state.alertT);
-    const jointColor = mixRgb([196, 181, 253], [251, 191, 36], state.alertT);
+    const jointColor = mixRgb([96, 165, 250], [251, 191, 36], state.alertT);
 
     // Arco de desviación cervical desde el eje 0°
     if (state.alertT > 0.05) {
