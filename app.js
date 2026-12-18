@@ -7,7 +7,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initPageTransitions();
-  initScrollProgress();
   initProgressiveReveal();
   initCountUpNumbers();
   initPostureSimulator();
@@ -18,43 +17,34 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * 0B. BARRA DE PROGRESO DE LECTURA EN SCROLL
- */
-function initScrollProgress() {
-  const bar = document.getElementById('scrollProgress');
-  if (!bar) return;
-
-  let rafId = null;
-  function update() {
-    rafId = null;
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
-    bar.style.transform = `scaleX(${progress.toFixed(4)})`;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!rafId) rafId = requestAnimationFrame(update);
-  }, { passive: true });
-  update();
-}
-
-/**
- * 0C. CONTADORES ANIMADOS (0% -> N% al entrar en vista)
+ * 0B. CONTADORES Y BARRAS ANIMADAS EN SINCRONÍA (0% -> N%)
  */
 function initCountUpNumbers() {
   const counters = document.querySelectorAll('[data-count-to]');
   if (!counters.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  function animateCounter(el, delayMs) {
+  // Preparar barras en 0 antes de entrar en vista
+  counters.forEach((el) => {
+    const row = el.closest('.tension-list > div');
+    const bar = row ? row.querySelector('.tension-fill') : null;
+    if (bar) {
+      bar.style.transform = 'scaleX(0)';
+    }
+  });
+
+  function animateCounterAndBar(el, delayMs) {
     const target = Number(el.dataset.countTo);
     const suffix = el.dataset.suffix || '';
     if (Number.isNaN(target)) return;
 
-    const duration = 1050;
+    const row = el.closest('.tension-list > div');
+    const bar = row ? row.querySelector('.tension-fill') : null;
+
+    const duration = 1250;
     const startAt = performance.now() + delayMs;
     el.textContent = `0${suffix}`;
+    if (bar) bar.style.transform = 'scaleX(0)';
 
     function step(now) {
       if (now < startAt) {
@@ -62,10 +52,13 @@ function initCountUpNumbers() {
         return;
       }
       const t = Math.min(1, (now - startAt) / duration);
-      // Cubic ease-out
+      // Cubic ease-out sincronizado entre número y barra
       const eased = 1 - Math.pow(1 - t, 3);
       const val = Math.round(eased * target);
       el.textContent = `${val}${suffix}`;
+      if (bar) {
+        bar.style.transform = `scaleX(${eased.toFixed(4)})`;
+      }
       if (t < 1) {
         requestAnimationFrame(step);
       }
@@ -78,12 +71,12 @@ function initCountUpNumbers() {
     let idx = 0;
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        animateCounter(entry.target, idx * 110);
+        animateCounterAndBar(entry.target, idx * 140);
         idx += 1;
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.35 });
 
   counters.forEach((el) => counterObserver.observe(el));
 }
