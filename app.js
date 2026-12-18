@@ -130,22 +130,40 @@ function initPostureSimulator() {
     return `rgb(${r}, ${g}, ${b})`;
   }
 
-  function resizeCanvas() {
-    const parent = canvas.parentElement;
-    if (!parent) return;
+  function syncCanvasSize() {
+    const rect = canvas.getBoundingClientRect();
+    const nextW = Math.round(rect.width);
+    const nextH = Math.round(rect.height);
+    if (!nextW || !nextH) return false;
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cssWidth = parent.clientWidth;
-    cssHeight = parent.clientHeight;
-    canvas.width = Math.round(cssWidth * dpr);
-    canvas.height = Math.round(cssHeight * dpr);
+    const targetW = Math.round(nextW * dpr);
+    const targetH = Math.round(nextH * dpr);
+
+    if (canvas.width !== targetW || canvas.height !== targetH || cssWidth !== nextW || cssHeight !== nextH) {
+      cssWidth = nextW;
+      cssHeight = nextH;
+      canvas.width = targetW;
+      canvas.height = targetH;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (reducedMotionQuery.matches) {
+    return false;
+  }
+
+  function resizeCanvas() {
+    if (syncCanvasSize() && reducedMotionQuery.matches) {
       renderFrame(0);
     }
   }
 
   window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
+  if ('ResizeObserver' in window && canvas.parentElement) {
+    const ro = new ResizeObserver(resizeCanvas);
+    ro.observe(canvas.parentElement);
+  }
+  syncCanvasSize();
 
   function drawCalibrationAxis(w, h) {
     const centerX = w / 2;
@@ -175,6 +193,7 @@ function initPostureSimulator() {
   }
 
   function renderFrame(dt) {
+    syncCanvasSize();
     const w = cssWidth;
     const h = cssHeight;
     if (!w || !h) return;
