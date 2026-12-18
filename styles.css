@@ -669,6 +669,10 @@ button:focus-visible,
   overflow: hidden;
 }
 
+.product-stage--spaced {
+  margin-bottom: 36px;
+}
+
 .stage-toolbar {
   display: flex;
   flex-wrap: wrap;

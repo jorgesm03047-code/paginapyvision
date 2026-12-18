@@ -205,15 +205,61 @@
               </div>
             </div>
 
-            <!-- Visor enmarcado unificado: Simulador interactivo + Capturas reales PySide6 -->
+            <!-- Simulador biomecánico independiente en el Home -->
             <div class="product-stage">
+              <div class="sim-layout">
+                <div class="monitor-stage">
+                  <canvas id="poseCanvas" class="pose-mesh-canvas" role="img"
+                    aria-label="Simulación interactiva de detección de eje cervical y hombros con MediaPipe"></canvas>
+                </div>
+                <div class="sim-sidebar">
+                  <div class="sim-readouts">
+                    <div class="readout-cell">
+                      <div class="readout-key">Estado actual</div>
+                      <span class="monitor-status" id="postureStatus" data-state="posture" aria-live="polite">Postura
+                        alineada</span>
+                    </div>
+                    <div class="readout-cell">
+                      <div class="readout-key">Desviación cervical</div>
+                      <div class="readout-val" id="angleReadout">3°</div>
+                    </div>
+                    <div class="readout-cell">
+                      <div class="readout-key">Eje de hombros</div>
+                      <div class="readout-val" id="shoulderReadout">Nivelado</div>
+                    </div>
+                  </div>
+
+                  <div class="monitor-controls" role="group" aria-label="Modos de simulación postural">
+                    <button type="button" class="control-btn active" data-mode="posture"
+                      aria-pressed="true">Monitoreo</button>
+                    <button type="button" class="control-btn" data-mode="mesh" aria-pressed="false">Malla
+                      MediaPipe</button>
+                    <button type="button" class="control-btn" data-mode="alert" aria-pressed="false">Simular
+                      alerta</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: INTERFAZ REAL DE PYSIDE6 + MÓDULOS -->
+        <section class="arch-section arch-section--tinted" id="interface">
+          <div class="section-inner">
+            <div class="section-head" data-reveal>
+              <span class="section-kicker">Aplicación de escritorio en PySide6</span>
+              <h2 class="section-title">La interfaz real en funcionamiento</h2>
+              <p class="section-lead">
+                Equilibra salud postural y productividad sin cambiar de ventana: temporizador, visión artificial,
+                objetivos diarios y analíticas de progreso.
+              </p>
+            </div>
+
+            <!-- Visor compacto con las 3 capturas reales -->
+            <div class="product-stage product-stage--spaced" data-reveal>
               <div class="stage-toolbar">
-                <div class="stage-tabs" role="tablist" aria-label="Vistas interactivas de PyVision">
+                <div class="stage-tabs" role="tablist" aria-label="Vistas reales de la aplicación PyVision">
                   <button type="button" class="showcase-tab active" role="tab" aria-selected="true"
-                    aria-controls="panel-simulador" id="tab-simulador" data-screen="simulador">
-                    Simulador en vivo
-                  </button>
-                  <button type="button" class="showcase-tab" role="tab" aria-selected="false"
                     aria-controls="panel-correcto" id="tab-correcto" data-screen="correcto">
                     Monitoreo PySide6
                   </button>
@@ -232,44 +278,7 @@
                 </a>
               </div>
 
-              <!-- Panel 1: Simulador biomecánico continuo -->
-              <div class="showcase-panel active" id="panel-simulador" role="tabpanel" aria-labelledby="tab-simulador">
-                <div class="sim-layout">
-                  <div class="monitor-stage">
-                    <canvas id="poseCanvas" class="pose-mesh-canvas" role="img"
-                      aria-label="Simulación interactiva de detección de eje cervical y hombros con MediaPipe"></canvas>
-                  </div>
-                  <div class="sim-sidebar">
-                    <div class="sim-readouts">
-                      <div class="readout-cell">
-                        <div class="readout-key">Estado actual</div>
-                        <span class="monitor-status" id="postureStatus" data-state="posture" aria-live="polite">Postura
-                          alineada</span>
-                      </div>
-                      <div class="readout-cell">
-                        <div class="readout-key">Desviación cervical</div>
-                        <div class="readout-val" id="angleReadout">3°</div>
-                      </div>
-                      <div class="readout-cell">
-                        <div class="readout-key">Eje de hombros</div>
-                        <div class="readout-val" id="shoulderReadout">Nivelado</div>
-                      </div>
-                    </div>
-
-                    <div class="monitor-controls" role="group" aria-label="Modos de simulación postural">
-                      <button type="button" class="control-btn active" data-mode="posture"
-                        aria-pressed="true">Monitoreo</button>
-                      <button type="button" class="control-btn" data-mode="mesh" aria-pressed="false">Malla
-                        MediaPipe</button>
-                      <button type="button" class="control-btn" data-mode="alert" aria-pressed="false">Simular
-                        alerta</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel 2: Captura real Monitoreo correcto -->
-              <figure class="showcase-panel" id="panel-correcto" role="tabpanel" aria-labelledby="tab-correcto">
+              <figure class="showcase-panel active" id="panel-correcto" role="tabpanel" aria-labelledby="tab-correcto">
                 <div class="stage-image-wrap">
                   <img src="assets/screen-monitoreo-correcto.jpg"
                     alt="Captura real de PyVision mostrando postura correcta, cámara con ejes MediaPipe, lista de tareas y temporizador Pomodoro"
@@ -281,7 +290,6 @@
                 </figcaption>
               </figure>
 
-              <!-- Panel 3: Captura real Detección de alerta -->
               <figure class="showcase-panel" id="panel-alerta" role="tabpanel" aria-labelledby="tab-alerta">
                 <div class="stage-image-wrap">
                   <img src="assets/screen-monitoreo-alerta.jpg"
@@ -294,7 +302,6 @@
                 </figcaption>
               </figure>
 
-              <!-- Panel 4: Captura real Estadísticas -->
               <figure class="showcase-panel" id="panel-estadisticas" role="tabpanel" aria-labelledby="tab-estadisticas">
                 <div class="stage-image-wrap">
                   <img src="assets/screen-estadisticas.jpg"
@@ -306,20 +313,6 @@
                   buena postura y tendencia histórica por sesión.
                 </figcaption>
               </figure>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECCIÓN 2: MÓDULOS DE LA INTERFAZ PYSIDE6 -->
-        <section class="arch-section arch-section--tinted" id="interface">
-          <div class="section-inner">
-            <div class="section-head" data-reveal>
-              <span class="section-kicker">Aplicación de escritorio en PySide6</span>
-              <h2 class="section-title">Cuatro módulos integrados en un solo entorno</h2>
-              <p class="section-lead">
-                Equilibra salud postural y productividad sin cambiar de ventana: temporizador, visión artificial,
-                objetivos diarios y calibración personalizada.
-              </p>
             </div>
 
             <div class="modules-grid" data-reveal>
