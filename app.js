@@ -554,23 +554,24 @@ function initPostureSimulator() {
 }
 
 /**
- * 3. VISOR PANORÁMICO 16:9 (HOVER PARA CAMBIAR) + LIGHTBOX NATIVO
+ * 3. VENTANA INTERACTIVA DE LA APP PYSIDE6 (HOVER/CLIC) + LIGHTBOX NATIVO
  */
 function initLightbox() {
   const mainStage = document.getElementById('pvMainStage');
   const mainImg = document.getElementById('pvMainImg');
-  const thumbs = document.querySelectorAll('.pv-thumb-card');
+  const expandBtn = document.getElementById('pvExpandBtn');
+  const railItems = document.querySelectorAll('.pv-rail-item');
 
-  if (mainStage && mainImg && thumbs.length) {
+  if (mainStage && mainImg && railItems.length) {
     let switchTimer = null;
 
-    function selectThumb(card) {
-      const nextSrc = card.dataset.previewSrc;
-      const nextAlt = card.dataset.previewAlt || '';
-      const nextCaption = card.dataset.previewCaption || '';
+    function selectView(item) {
+      const nextSrc = item.dataset.previewSrc;
+      const nextAlt = item.dataset.previewAlt || '';
+      const nextCaption = item.dataset.previewCaption || '';
 
-      thumbs.forEach((t) => {
-        const isActive = t === card;
+      railItems.forEach((t) => {
+        const isActive = t === item;
         t.classList.toggle('active', isActive);
         t.setAttribute('aria-selected', String(isActive));
       });
@@ -585,13 +586,13 @@ function initLightbox() {
         mainStage.dataset.lightboxSrc = nextSrc;
         mainStage.dataset.lightboxCaption = nextCaption;
         mainImg.classList.remove('is-switching');
-      }, 110);
+      }, 100);
     }
 
-    thumbs.forEach((card) => {
-      card.addEventListener('mouseenter', () => selectThumb(card));
-      card.addEventListener('focus', () => selectThumb(card));
-      card.addEventListener('click', () => selectThumb(card));
+    railItems.forEach((item) => {
+      item.addEventListener('mouseenter', () => selectView(item));
+      item.addEventListener('focus', () => selectView(item));
+      item.addEventListener('click', () => selectView(item));
     });
   }
 
@@ -599,18 +600,18 @@ function initLightbox() {
   const img = document.getElementById('lightboxImg');
   const caption = document.getElementById('lightboxCaption');
   const closeBtn = document.getElementById('lightboxClose');
-  const triggers = document.querySelectorAll('[data-lightbox-src]');
 
-  if (!dialog || !img || !triggers.length) return;
+  if (!dialog || !img || !mainStage) return;
 
-  triggers.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      img.src = btn.dataset.lightboxSrc;
-      img.alt = btn.dataset.lightboxCaption || 'Captura ampliada de PyVision';
-      if (caption) caption.textContent = btn.dataset.lightboxCaption || '';
-      dialog.showModal();
-    });
-  });
+  function openCurrentLightbox() {
+    img.src = mainStage.dataset.lightboxSrc || mainImg.src;
+    img.alt = mainStage.dataset.lightboxCaption || 'Captura ampliada de PyVision';
+    if (caption) caption.textContent = mainStage.dataset.lightboxCaption || '';
+    dialog.showModal();
+  }
+
+  mainStage.addEventListener('click', openCurrentLightbox);
+  if (expandBtn) expandBtn.addEventListener('click', openCurrentLightbox);
 
   if (closeBtn) {
     closeBtn.addEventListener('click', () => dialog.close());

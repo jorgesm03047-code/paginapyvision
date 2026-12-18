@@ -227,81 +227,98 @@
         <!-- SECCIÓN 2: INTERFAZ REAL DE PYSIDE6 (GALERÍA ANIMADA ESTILO OPENCODE) -->
         <section class="arch-section arch-section--tinted" id="interface">
           <div class="section-inner">
-            <div class="section-head section-head--row" data-reveal>
-              <div>
-                <span class="section-kicker">Aplicación de escritorio en PySide6</span>
-                <h2 class="section-title">La interfaz real en funcionamiento</h2>
-                <p class="section-lead">
-                  Pasa el cursor sobre cualquier vista para expandirla al instante, o haz clic para verla a pantalla
-                  completa.
-                </p>
-              </div>
-              <a href="https://youtu.be/Mor66PTG8VI" class="btn-secondary" target="_blank" rel="noopener noreferrer">
-                Ver demo en YouTube
-              </a>
+            <div class="section-head" data-reveal>
+              <span class="section-kicker">Aplicación de escritorio en PySide6</span>
+              <h2 class="section-title">La interfaz real en funcionamiento</h2>
+              <p class="section-lead">
+                Explora las vistas reales de PyVision directamente desde el panel de la aplicación. Pasa el cursor o haz
+                clic para cambiar de pantalla.
+              </p>
             </div>
 
-            <!-- Visor panorámico 16:9 sin recortes (cambia suavemente al pasar el mouse) -->
-            <div class="pv-showcase" data-reveal>
-              <button type="button" class="pv-main-stage" id="pvMainStage"
-                data-lightbox-src="assets/screen-monitoreo-correcto.jpg"
-                data-lightbox-caption="Panel principal en estado Correcta: seguimiento MediaPipe sobre cámara, racha, tareas y Pomodoro."
-                aria-label="Ampliar captura seleccionada">
-                <img id="pvMainImg" src="assets/screen-monitoreo-correcto.jpg"
-                  alt="Captura real de PyVision mostrando postura correcta, cámara con ejes MediaPipe, lista de tareas y temporizador Pomodoro"
-                  width="1440" height="774" loading="lazy" decoding="async" />
-              </button>
+            <!-- Ventana interactiva unificada que replica el entorno de la app PySide6 -->
+            <div class="pv-app-window" data-reveal>
+              <div class="pv-app-topbar">
+                <div class="pv-app-brand">
+                  <img src="assets/logo-pyvision-white.svg" alt="" width="92" height="22" aria-hidden="true" />
+                  <span class="pv-app-badge">PySide6 · Escritorio</span>
+                </div>
+                <div class="pv-app-top-actions">
+                  <button type="button" class="pv-app-action" id="pvExpandBtn" aria-label="Ver captura a pantalla completa">
+                    Ampliar
+                  </button>
+                  <a href="https://youtu.be/Mor66PTG8VI" class="pv-app-action pv-app-action--yt" target="_blank"
+                    rel="noopener noreferrer">
+                    Demo en YouTube
+                  </a>
+                </div>
+              </div>
 
-              <div class="pv-thumbs-grid" role="tablist" aria-label="Vistas reales de PyVision">
-                <button type="button" class="pv-thumb-card active" role="tab" aria-selected="true"
-                  data-preview-src="assets/screen-monitoreo-correcto.jpg"
-                  data-preview-alt="Captura real de PyVision mostrando postura correcta, cámara con ejes MediaPipe, lista de tareas y temporizador Pomodoro"
-                  data-preview-caption="Panel principal en estado Correcta: seguimiento MediaPipe sobre cámara, racha, tareas y Pomodoro.">
-                  <div class="pv-thumb-img">
-                    <img src="assets/screen-monitoreo-correcto.jpg" alt="" width="1440" height="774" loading="lazy"
-                      decoding="async" />
-                  </div>
-                  <div class="pv-thumb-body">
-                    <div class="pv-thumb-head">
-                      <h3>Monitoreo PySide6</h3>
+              <div class="pv-app-shell">
+                <div class="pv-app-rail" role="tablist" aria-label="Vistas reales de la aplicación PyVision">
+                  <button type="button" class="pv-rail-item active" role="tab" aria-selected="true"
+                    data-preview-src="assets/screen-monitoreo-correcto.jpg"
+                    data-preview-alt="Captura real de PyVision mostrando postura correcta, cámara con ejes MediaPipe, lista de tareas y temporizador Pomodoro"
+                    data-preview-caption="Panel principal en estado Correcta: seguimiento MediaPipe sobre cámara, racha, tareas y Pomodoro.">
+                    <div class="pv-rail-top">
+                      <span class="pv-rail-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      </span>
+                      <span class="pv-rail-title">Monitoreo</span>
                       <span class="pv-pill pv-pill--ok">Correcta</span>
                     </div>
-                    <p>Ejes MediaPipe sobre cámara, racha activa, lista de tareas y temporizador Pomodoro.</p>
-                  </div>
-                </button>
+                    <p class="pv-rail-desc">Ejes MediaPipe sobre cámara, racha activa, tareas y Pomodoro.</p>
+                  </button>
 
-                <button type="button" class="pv-thumb-card" role="tab" aria-selected="false"
-                  data-preview-src="assets/screen-monitoreo-alerta.jpg"
-                  data-preview-alt="Captura real de PyVision en estado de Alerta al detectar inclinación de cabeza y hombros"
-                  data-preview-caption="Estado Alerta: detección de inclinación sostenida con aviso visual sin interrumpir tus ventanas.">
-                  <div class="pv-thumb-img">
-                    <img src="assets/screen-monitoreo-alerta.jpg" alt="" width="1440" height="774" loading="lazy"
-                      decoding="async" />
-                  </div>
-                  <div class="pv-thumb-body">
-                    <div class="pv-thumb-head">
-                      <h3>Detección de alerta</h3>
+                  <button type="button" class="pv-rail-item" role="tab" aria-selected="false"
+                    data-preview-src="assets/screen-monitoreo-alerta.jpg"
+                    data-preview-alt="Captura real de PyVision en estado de Alerta al detectar inclinación de cabeza y hombros"
+                    data-preview-caption="Estado Alerta: detección de inclinación sostenida con aviso visual sin interrumpir tus ventanas.">
+                    <div class="pv-rail-top">
+                      <span class="pv-rail-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                          <line x1="12" y1="9" x2="12" y2="13" />
+                          <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                      </span>
+                      <span class="pv-rail-title">Alertas</span>
                       <span class="pv-pill pv-pill--alert">Alerta</span>
                     </div>
-                    <p>Al sostener mala postura más allá del umbral, la barra avisa visualmente sin interrumpir.</p>
-                  </div>
-                </button>
+                    <p class="pv-rail-desc">Aviso visual inmediato al sostener mala postura fuera de rango.</p>
+                  </button>
 
-                <button type="button" class="pv-thumb-card" role="tab" aria-selected="false"
-                  data-preview-src="assets/screen-estadisticas.jpg"
-                  data-preview-alt="Captura real de la vista Estadísticas de PyVision con mapa de calor anual, gráfica de dona y tendencia de postura"
-                  data-preview-caption="Vista Estadísticas: mapa de calor anual de hábitos posturales, proporción diaria y tendencia histórica.">
-                  <div class="pv-thumb-img">
-                    <img src="assets/screen-estadisticas.jpg" alt="" width="1440" height="774" loading="lazy"
-                      decoding="async" />
-                  </div>
-                  <div class="pv-thumb-body">
-                    <div class="pv-thumb-head">
-                      <h3>Estadísticas</h3>
-                      <span class="pv-pill pv-pill--info">76% prom.</span>
+                  <button type="button" class="pv-rail-item" role="tab" aria-selected="false"
+                    data-preview-src="assets/screen-estadisticas.jpg"
+                    data-preview-alt="Captura real de la vista Estadísticas de PyVision con mapa de calor anual, gráfica de dona y tendencia de postura"
+                    data-preview-caption="Vista Estadísticas: mapa de calor anual de hábitos posturales, proporción diaria y tendencia histórica.">
+                    <div class="pv-rail-top">
+                      <span class="pv-rail-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                          <polyline points="17 6 23 6 23 12" />
+                        </svg>
+                      </span>
+                      <span class="pv-rail-title">Estadísticas</span>
+                      <span class="pv-pill pv-pill--info">76%</span>
                     </div>
-                    <p>Mapa de calor anual, proporción diaria de buena postura y tendencia por sesión.</p>
-                  </div>
+                    <p class="pv-rail-desc">Mapa de calor anual, dona diaria y tendencia histórica de postura.</p>
+                  </button>
+                </div>
+
+                <button type="button" class="pv-app-screen" id="pvMainStage"
+                  data-lightbox-src="assets/screen-monitoreo-correcto.jpg"
+                  data-lightbox-caption="Panel principal en estado Correcta: seguimiento MediaPipe sobre cámara, racha, tareas y Pomodoro."
+                  aria-label="Ampliar vista actual de PyVision">
+                  <img id="pvMainImg" src="assets/screen-monitoreo-correcto.jpg"
+                    alt="Captura real de PyVision mostrando postura correcta, cámara con ejes MediaPipe, lista de tareas y temporizador Pomodoro"
+                    width="1440" height="774" loading="lazy" decoding="async" />
                 </button>
               </div>
             </div>
