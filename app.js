@@ -6,6 +6,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
+  initPageTransitions();
   initProgressiveReveal();
   initPostureSimulator();
   initShowcaseTabs();
@@ -13,6 +14,36 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyInstallCommand();
   initMobileMenu();
 });
+
+/**
+ * 0. TRANSICIONES SUAVES ENTRE PÁGINAS (respaldo si el navegador no soporta @view-transition)
+ */
+function initPageTransitions() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Limpiar clase si el usuario vuelve con el botón Atrás (bfcache)
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-leaving');
+  });
+
+  // Si el navegador ya soporta View Transitions nativas entre documentos, dejar que CSS lo maneje
+  if (CSS.supports('view-transition-name: root')) return;
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:')) return;
+
+    e.preventDefault();
+    document.body.classList.add('page-leaving');
+    setTimeout(() => {
+      window.location.href = link.href;
+    }, 180);
+  });
+}
 
 /**
  * 1. THEME TOGGLE (Light/Dark Mode)
@@ -107,7 +138,6 @@ function initPostureSimulator() {
   let mode = 'posture';
   let cssWidth = 0;
   let cssHeight = 0;
-  let isVisible = true;
   let rafId = null;
   let lastTime = 0;
   let elapsed = 0;
@@ -209,40 +239,41 @@ function initPostureSimulator() {
     ctx.clearRect(0, 0, w, h);
 
     const scale = Math.min(1, h / 300, w / 340);
-    // Respiración suave y natural (sin balanceo robótico lateral)
-    const breath = reducedMotionQuery.matches ? 0 : Math.sin(elapsed * 1.45) * 2.2 * scale;
-    const microSway = reducedMotionQuery.matches ? 0 : Math.sin(elapsed * 0.85) * 1.8 * scale;
+    // Movimiento vivo y fluido continuo (respiración + balanceo natural de postura)
+    const breath = reducedMotionQuery.matches ? 0 : Math.sin(elapsed * 2.1) * 3.5 * scale;
+    const sway = reducedMotionQuery.matches ? 0 : Math.sin(elapsed * 1.4) * 7.5 * scale;
+    const alertWave = reducedMotionQuery.matches ? 0 : Math.sin(elapsed * 3.4) * 4.5 * scale;
 
     const baseNeckY = h * 0.35;
-    const alertSlouch = state.alertT * 20 * scale;
+    const alertSlouch = state.alertT * (20 * scale + alertWave);
     const lateralLean = state.alertT * 18 * scale;
 
-    const neckX = w / 2 + microSway + lateralLean * 0.55;
-    const neckY = baseNeckY + alertSlouch + breath * 0.5;
+    const neckX = w / 2 + sway + lateralLean * 0.55;
+    const neckY = baseNeckY + alertSlouch + breath * 0.6;
 
-    const headX = neckX + lateralLean * 0.72;
+    const headX = neckX + sway * 0.35 + lateralLean * 0.72;
     const headY = neckY - 40 * scale;
 
-    const leftShoulderX = w / 2 - 64 * scale + microSway * 0.6;
-    const rightShoulderX = w / 2 + 64 * scale + microSway * 0.6;
+    const leftShoulderX = w / 2 - 64 * scale + sway * 0.75;
+    const rightShoulderX = w / 2 + 64 * scale + sway * 0.75;
     const leftShoulderY = neckY + lerp(26, 18, state.alertT) * scale + breath;
     const rightShoulderY = neckY + lerp(26, 34, state.alertT) * scale + breath;
 
-    const leftElbowX = leftShoulderX - 28 * scale;
+    const leftElbowX = leftShoulderX - 28 * scale - breath * 0.5;
     const leftElbowY = leftShoulderY + 56 * scale;
-    const rightElbowX = rightShoulderX + 28 * scale;
+    const rightElbowX = rightShoulderX + 28 * scale + breath * 0.5;
     const rightElbowY = rightShoulderY + 56 * scale;
 
     const leftWristX = leftElbowX - 10 * scale;
-    const leftWristY = leftElbowY + 42 * scale;
+    const leftWristY = leftElbowY + 42 * scale - breath * 0.4;
     const rightWristX = rightElbowX + 10 * scale;
-    const rightWristY = rightElbowY + 42 * scale;
+    const rightWristY = rightElbowY + 42 * scale - breath * 0.4;
 
-    const spineX = w / 2 + microSway * 0.35;
+    const spineX = w / 2 + sway * 0.45;
     const spineY = baseNeckY + 112 * scale;
 
-    const leftHipX = w / 2 - 34 * scale;
-    const rightHipX = w / 2 + 34 * scale;
+    const leftHipX = w / 2 - 34 * scale + sway * 0.25;
+    const rightHipX = w / 2 + 34 * scale + sway * 0.25;
     const hipY = spineY + 14 * scale;
 
     // Retícula técnica con aparición/desaparición suave (alpha = state.meshT)
@@ -362,7 +393,7 @@ function initPostureSimulator() {
   }
 
   function loop(now) {
-    if (!isVisible || reducedMotionQuery.matches) {
+    if (reducedMotionQuery.matches) {
       rafId = null;
       return;
     }
@@ -377,7 +408,7 @@ function initPostureSimulator() {
       renderFrame(0);
       return;
     }
-    if (!rafId && isVisible) {
+    if (!rafId) {
       lastTime = performance.now();
       rafId = requestAnimationFrame(loop);
     }
@@ -390,17 +421,14 @@ function initPostureSimulator() {
     }
   }
 
-  if ('IntersectionObserver' in window) {
-    const canvasObserver = new IntersectionObserver((entries) => {
-      isVisible = entries[0].isIntersecting;
-      if (isVisible) {
-        startAnimation();
-      } else {
-        stopAnimation();
-      }
-    }, { threshold: 0.05 });
-    canvasObserver.observe(canvas);
-  }
+  // Mantener el muñequito siempre en movimiento al hacer scroll (solo pausar si cambian de pestaña)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAnimation();
+    } else {
+      startAnimation();
+    }
+  });
 
   reducedMotionQuery.addEventListener('change', () => {
     if (reducedMotionQuery.matches) {
