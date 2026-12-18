@@ -391,7 +391,7 @@ button:focus-visible,
 .sidebar-footer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
@@ -399,34 +399,30 @@ button:focus-visible,
 .sidebar-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.sidebar-theme-label {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
+  justify-content: flex-start;
 }
 
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--line);
+  width: 32px;
+  height: 32px;
+  background-color: transparent;
+  border: none;
   border-radius: var(--radius-xs);
   cursor: pointer;
-  color: var(--ink);
+  color: var(--ink-muted);
+  opacity: 0.72;
   position: relative;
   flex-shrink: 0;
-  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+  transition: color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
 }
 
 .theme-toggle:hover {
-  border-color: var(--line-strong);
+  color: var(--ink);
+  opacity: 1;
+  background-color: var(--bg-surface);
 }
 
 .theme-toggle svg {
@@ -607,11 +603,9 @@ button:focus-visible,
 .mobile-theme-toggle-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--ink-muted);
+  justify-content: flex-start;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .mobile-nav-cta {
