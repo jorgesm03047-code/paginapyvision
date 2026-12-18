@@ -22,8 +22,7 @@
     content="Asistente de ergonomía basado en visión por computadora. Python, MediaPipe y PySide6 con procesamiento local." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pyvision.jorgesm03047.workers.dev/" />
-  <meta property="og:image"
-    content="https://pyvision.jorgesm03047.workers.dev/assets/screen-monitoreo-correcto.jpg" />
+  <meta property="og:image" content="https://pyvision.jorgesm03047.workers.dev/assets/screen-monitoreo-correcto.jpg" />
   <meta property="og:image:alt" content="Interfaz real de monitoreo postural de PyVision en PySide6" />
 
   <!-- Twitter Cards -->
@@ -31,8 +30,7 @@
   <meta name="twitter:title" content="PyVision: Corrección de Postura Inteligente" />
   <meta name="twitter:description"
     content="Asistente de ergonomía basado en visión por computadora con procesamiento 100% local." />
-  <meta name="twitter:image"
-    content="https://pyvision.jorgesm03047.workers.dev/assets/screen-monitoreo-correcto.jpg" />
+  <meta name="twitter:image" content="https://pyvision.jorgesm03047.workers.dev/assets/screen-monitoreo-correcto.jpg" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/logo-pyvision.svg" />
@@ -45,7 +43,7 @@
         if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 
@@ -63,6 +61,7 @@
 <body>
 
   <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <div class="app-shell">
 
@@ -278,8 +277,7 @@
                     Estadísticas
                   </button>
                 </div>
-                <a href="https://youtu.be/Mor66PTG8VI" class="stage-ext-link" target="_blank"
-                  rel="noopener noreferrer">
+                <a href="https://youtu.be/Mor66PTG8VI" class="stage-ext-link" target="_blank" rel="noopener noreferrer">
                   Ver demo en YouTube
                 </a>
               </div>
@@ -425,9 +423,11 @@
               <span class="section-kicker">Contexto ergonómico</span>
               <h2 class="section-title">Problemática y justificación</h2>
               <p>
-                En México, entre el <strong>25% y el 30%</strong> de la población ocupada trabaja frente a una
-                computadora, mientras que <strong>más del 85%</strong> de los estudiantes universitarios la utilizan
-                entre 4 y 5 horas diarias sin hábitos posturales adecuados.
+                En México, entre el <strong data-count-to="25" data-suffix="%">25%</strong> y el <strong
+                  data-count-to="30" data-suffix="%">30%</strong> de la población ocupada trabaja frente a una
+                computadora, mientras que <strong>más del <span data-count-to="85" data-suffix="%">85%</span></strong>
+                de los estudiantes universitarios la utilizan entre 4 y 5 horas diarias sin hábitos posturales
+                adecuados.
               </p>
               <p class="problem-callout">
                 Esta acumulación de estrés físico genera dolor crónico en cuello y columna, reduce la concentración y
@@ -444,7 +444,7 @@
                 <div>
                   <div class="tension-row-head">
                     <span class="tension-name">Postura</span>
-                    <span class="tension-pct tension-pct--primary">50%</span>
+                    <span class="tension-pct tension-pct--primary" data-count-to="50" data-suffix="%">50%</span>
                   </div>
                   <div class="tension-track" aria-hidden="true">
                     <div class="tension-fill tension-fill--primary"></div>
@@ -455,7 +455,7 @@
                 <div>
                   <div class="tension-row-head">
                     <span class="tension-name">Duración</span>
-                    <span class="tension-pct tension-pct--info">33%</span>
+                    <span class="tension-pct tension-pct--info" data-count-to="33" data-suffix="%">33%</span>
                   </div>
                   <div class="tension-track" aria-hidden="true">
                     <div class="tension-fill tension-fill--info"></div>
@@ -466,7 +466,7 @@
                 <div>
                   <div class="tension-row-head">
                     <span class="tension-name">Fuerza y frecuencia</span>
-                    <span class="tension-pct tension-pct--warn">17%</span>
+                    <span class="tension-pct tension-pct--warn" data-count-to="17" data-suffix="%">17%</span>
                   </div>
                   <div class="tension-track" aria-hidden="true">
                     <div class="tension-fill tension-fill--warn"></div>

@@ -7,13 +7,86 @@
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initPageTransitions();
+  initScrollProgress();
   initProgressiveReveal();
+  initCountUpNumbers();
   initPostureSimulator();
   initShowcaseTabs();
   initScrollSpy();
   initCopyInstallCommand();
   initMobileMenu();
 });
+
+/**
+ * 0B. BARRA DE PROGRESO DE LECTURA EN SCROLL
+ */
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+
+  let rafId = null;
+  function update() {
+    rafId = null;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+    bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!rafId) rafId = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+}
+
+/**
+ * 0C. CONTADORES ANIMADOS (0% -> N% al entrar en vista)
+ */
+function initCountUpNumbers() {
+  const counters = document.querySelectorAll('[data-count-to]');
+  if (!counters.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function animateCounter(el, delayMs) {
+    const target = Number(el.dataset.countTo);
+    const suffix = el.dataset.suffix || '';
+    if (Number.isNaN(target)) return;
+
+    const duration = 1050;
+    const startAt = performance.now() + delayMs;
+    el.textContent = `0${suffix}`;
+
+    function step(now) {
+      if (now < startAt) {
+        requestAnimationFrame(step);
+        return;
+      }
+      const t = Math.min(1, (now - startAt) / duration);
+      // Cubic ease-out
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(eased * target);
+      el.textContent = `${val}${suffix}`;
+      if (t < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries, obs) => {
+    let idx = 0;
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target, idx * 110);
+        idx += 1;
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  counters.forEach((el) => counterObserver.observe(el));
+}
 
 /**
  * 0. TRANSICIONES SUAVES ENTRE PÁGINAS (respaldo si el navegador no soporta @view-transition)
@@ -309,6 +382,21 @@ function initPostureSimulator() {
     ];
     const strokeColor = mixRgb(baseStroke, alertRgb, state.alertT);
     const jointColor = mixRgb([96, 165, 250], [251, 191, 36], state.alertT);
+
+    // Pulso radar sutil en el punto cervical (más rápido en modo alerta)
+    if (!reducedMotionQuery.matches) {
+      const pulseSpeed = lerp(0.55, 1.15, state.alertT);
+      const pulsePhase = (elapsed * pulseSpeed) % 1;
+      const pulseRadius = (10 + pulsePhase * 28) * scale;
+      const pulseAlpha = (1 - pulsePhase) * 0.45;
+      ctx.beginPath();
+      ctx.arc(neckX, neckY, pulseRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = state.alertT > 0.4
+        ? `rgba(248, 113, 113, ${pulseAlpha.toFixed(3)})`
+        : `rgba(96, 165, 250, ${pulseAlpha.toFixed(3)})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
 
     // Arco de desviación cervical desde el eje 0°
     if (state.alertT > 0.05) {
