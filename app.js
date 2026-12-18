@@ -522,29 +522,23 @@ function initScrollSpy() {
  * 5. COPIAR COMANDOS DE INSTALACIÓN (download.html)
  */
 function initCopyInstallCommand() {
-  const pairs = [
-    { btn: document.getElementById('copyInstallBtn'), text: () => document.getElementById('installCmd')?.textContent.trim() },
-    { btn: document.getElementById('heroCopyBtn'), text: () => 'git clone https://github.com/DiegoEustaquio12/PyVision-H-bitos-Posturales.git' }
-  ];
+  const copyBtn = document.getElementById('copyInstallBtn');
+  const cmdEl = document.getElementById('installCmd');
+  if (!copyBtn || !cmdEl) return;
 
-  pairs.forEach(({ btn, text }) => {
-    if (!btn) return;
-    btn.addEventListener('click', async () => {
-      const value = text();
-      if (!value) return;
-      try {
-        await navigator.clipboard.writeText(value);
-        btn.textContent = 'Copiado';
-        setTimeout(() => {
-          btn.textContent = 'Copiar';
-        }, 2000);
-      } catch (err) {
-        btn.textContent = 'Error';
-        setTimeout(() => {
-          btn.textContent = 'Copiar';
-        }, 2000);
-      }
-    });
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(cmdEl.textContent.trim());
+      copyBtn.textContent = 'Copiado';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copiar';
+      }, 2000);
+    } catch (err) {
+      copyBtn.textContent = 'Error';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copiar';
+      }, 2000);
+    }
   });
 }
 
