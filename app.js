@@ -554,9 +554,47 @@ function initPostureSimulator() {
 }
 
 /**
- * 3. LIGHTBOX NATIVO PARA AMPLIAR CAPTURAS REALES DE PYSIDE6
+ * 3. VISOR PANORÁMICO 16:9 (HOVER PARA CAMBIAR) + LIGHTBOX NATIVO
  */
 function initLightbox() {
+  const mainStage = document.getElementById('pvMainStage');
+  const mainImg = document.getElementById('pvMainImg');
+  const thumbs = document.querySelectorAll('.pv-thumb-card');
+
+  if (mainStage && mainImg && thumbs.length) {
+    let switchTimer = null;
+
+    function selectThumb(card) {
+      const nextSrc = card.dataset.previewSrc;
+      const nextAlt = card.dataset.previewAlt || '';
+      const nextCaption = card.dataset.previewCaption || '';
+
+      thumbs.forEach((t) => {
+        const isActive = t === card;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+
+      if (mainImg.getAttribute('src') === nextSrc) return;
+
+      clearTimeout(switchTimer);
+      mainImg.classList.add('is-switching');
+      switchTimer = setTimeout(() => {
+        mainImg.src = nextSrc;
+        mainImg.alt = nextAlt;
+        mainStage.dataset.lightboxSrc = nextSrc;
+        mainStage.dataset.lightboxCaption = nextCaption;
+        mainImg.classList.remove('is-switching');
+      }, 110);
+    }
+
+    thumbs.forEach((card) => {
+      card.addEventListener('mouseenter', () => selectThumb(card));
+      card.addEventListener('focus', () => selectThumb(card));
+      card.addEventListener('click', () => selectThumb(card));
+    });
+  }
+
   const dialog = document.getElementById('lightboxDialog');
   const img = document.getElementById('lightboxImg');
   const caption = document.getElementById('lightboxCaption');

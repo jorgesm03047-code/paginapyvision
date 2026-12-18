@@ -920,7 +920,7 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   GALERÍA INTERACTIVA EXPANSIBLE AL HOVER (3 CAPTURAS REALES PYSIDE6)
+   VISOR PANORÁMICO 16:9 SIN RECORTES (HOVER PARA CAMBIAR + CLIC LIGHTBOX)
    ========================================================================== */
 
 .section-head--row {
@@ -936,142 +936,138 @@ button:focus-visible,
   max-width: 640px;
 }
 
-.oc-gallery {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 44px;
-  align-items: stretch;
-}
-
-.oc-card {
-  flex: 1 1 0;
-  min-width: 0;
+.pv-showcase {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  transition: flex-grow 0.55s var(--ease-out);
+  gap: 16px;
+  margin-bottom: 44px;
 }
 
-.oc-gallery:hover .oc-card {
-  flex-grow: 0.72;
-}
-
-.oc-gallery .oc-card:hover,
-.oc-gallery .oc-card:focus-within {
-  flex-grow: 2.35;
-}
-
-.oc-card-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.pv-main-stage {
+  display: block;
   width: 100%;
-  height: 340px;
+  padding: 0;
   background-color: var(--bg-stage);
   border: 1px solid var(--line-stage);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  padding: 18px;
-  cursor: pointer;
-  text-decoration: none;
-  perspective: 950px;
-  transition: border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+  cursor: zoom-in;
+  transition: border-color 0.25s var(--ease-out);
 }
 
-.oc-card:hover .oc-card-stage,
-.oc-card:focus-within .oc-card-stage {
+.pv-main-stage:hover {
   border-color: var(--accent-text);
 }
 
-.oc-shot-wrap {
+.pv-main-stage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 774;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.22s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.pv-main-stage img.is-switching {
+  opacity: 0.35;
+  transform: scale(0.992);
+}
+
+.pv-thumbs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pv-thumb-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), transform 0.25s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.pv-thumb-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.pv-thumb-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.pv-thumb-img {
+  width: 100%;
+  aspect-ratio: 1440 / 774;
+  background-color: var(--bg-stage);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.pv-thumb-img img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.pv-thumb-card:hover .pv-thumb-img img {
+  transform: scale(1.03);
+}
+
+.pv-thumb-body {
+  padding: 14px 16px;
+}
+
+.pv-thumb-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: transform 0.55s var(--ease-out);
-  will-change: transform;
-}
-
-.oc-shot-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
-  transition: object-fit 0.3s ease, box-shadow 0.45s var(--ease-out);
-}
-
-/* Perspectiva en reposo -> se endereza y se muestra completa al expandirse */
-.oc-card-stage--tilt-left .oc-shot-wrap {
-  transform: rotateX(7deg) rotateY(10deg) scale(1.06);
-}
-
-.oc-card-stage--tilt-right .oc-shot-wrap {
-  transform: rotateX(8deg) rotateY(-10deg) scale(1.06);
-}
-
-.oc-card-stage--lift .oc-shot-wrap {
-  transform: translateY(6px) rotateX(9deg) scale(1.04);
-}
-
-.oc-card:hover .oc-shot-wrap,
-.oc-card:focus-within .oc-shot-wrap {
-  transform: rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
-}
-
-.oc-card:hover .oc-shot-wrap img,
-.oc-card:focus-within .oc-shot-wrap img {
-  object-fit: contain;
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.72);
-}
-
-.oc-stage-pill {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: var(--radius-xs);
-  border: 1px solid transparent;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.oc-stage-pill--ok {
-  background-color: rgba(10, 13, 20, 0.85);
-  border-color: rgba(74, 222, 128, 0.55);
-  color: #4ADE80;
-}
-
-.oc-stage-pill--alert {
-  background-color: rgba(10, 13, 20, 0.85);
-  border-color: rgba(248, 113, 113, 0.55);
-  color: #FCA5A5;
-}
-
-.oc-stage-pill--info {
-  background-color: rgba(10, 13, 20, 0.85);
-  border-color: rgba(96, 165, 250, 0.55);
-  color: #93C5FD;
-}
-
-.oc-card-body h3 {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--ink);
+  justify-content: space-between;
+  gap: 8px;
   margin-bottom: 6px;
 }
 
-.oc-card-body p {
-  font-size: 0.88rem;
+.pv-thumb-body h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pv-thumb-body p {
+  font-size: 0.84rem;
   color: var(--ink-secondary);
-  line-height: 1.55;
+  line-height: 1.5;
+}
+
+.pv-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.pv-pill--ok {
+  background-color: var(--state-ok-bg);
+  color: var(--state-ok);
+}
+
+.pv-pill--alert {
+  background-color: var(--state-alert-bg);
+  color: var(--state-alert);
+}
+
+.pv-pill--info {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 /* Lightbox nativo <dialog> */
@@ -1138,19 +1134,8 @@ button:focus-visible,
 }
 
 @media (max-width: 900px) {
-  .oc-gallery {
-    flex-direction: column;
-  }
-
-  .oc-card,
-  .oc-gallery:hover .oc-card,
-  .oc-gallery .oc-card:hover,
-  .oc-gallery .oc-card:focus-within {
-    flex: 1 1 auto;
-  }
-
-  .oc-card-stage {
-    height: 240px;
+  .pv-thumbs-grid {
+    grid-template-columns: 1fr;
   }
 }
 
