@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jorgesm03047-code.github.io/paginapyvision/sitemap.xml
+Sitemap: https://pyvision.jorgesm03047.workers.dev/sitemap.xml

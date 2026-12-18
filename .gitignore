@@ -39,5 +39,6 @@ dist/
 *.bak
 *~
 
-# Local design audit artifacts
+# Local design audit & Cloudflare build artifacts
 .unslop-anything/
+.wrangler/

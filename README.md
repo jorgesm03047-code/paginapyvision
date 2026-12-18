@@ -10,6 +10,17 @@ Sitio web informativo de **PyVision**, asistente personal de ergonomía y correc
 - `app.js`: Interactividad (cambio de tema, simulador postural HiDPI, scroll-spy, menú móvil accesible y efecto 3D).
 - `assets/`: Logotipos en SVG/PNG e insignias institucionales.
 - `robots.txt` y `sitemap.xml`: Configuración básica de indexación para buscadores.
+- `wrangler.jsonc` y `.assetsignore`: Configuración de despliegue en Cloudflare Workers Static Assets.
+
+## Despliegue en Cloudflare Workers
+
+Sitio publicado en: https://pyvision.jorgesm03047.workers.dev
+
+Para desplegar actualizaciones manualmente desde terminal:
+
+```bash
+npx wrangler deploy
+```
 
 ## Vista previa local
 
