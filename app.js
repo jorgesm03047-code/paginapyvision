@@ -1,10 +1,12 @@
 /**
- * PyVision — Interactividad: tema claro/oscuro, simulador de eje postural,
- * selector de capturas reales, scroll-spy y menú móvil accesible.
+ * PyVision — Interactividad: tema claro/oscuro, simulador de eje postural con
+ * interpolación suave (lerp), selector de capturas reales, revelado progresivo,
+ * scroll-spy y menú móvil accesible.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
+  initProgressiveReveal();
   initPostureSimulator();
   initShowcaseTabs();
   initScrollSpy();
@@ -67,7 +69,29 @@ function initThemeToggle() {
 }
 
 /**
- * 2. SIMULADOR DE EJE POSTURAL (Canvas HiDPI con línea de plomada)
+ * 1B. REVELADO PROGRESIVO (solo bajo .js-motion; contenido visible si JS falla)
+ */
+function initProgressiveReveal() {
+  const elements = document.querySelectorAll('[data-reveal]');
+  if (!elements.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.documentElement.classList.add('js-motion');
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  elements.forEach((el) => observer.observe(el));
+}
+
+/**
+ * 2. SIMULADOR DE EJE POSTURAL (Canvas HiDPI con interpolación suave lerp)
  */
 function initPostureSimulator() {
   const canvas = document.getElementById('poseCanvas');
@@ -81,12 +105,30 @@ function initPostureSimulator() {
   const ctx = canvas.getContext('2d');
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let mode = 'posture';
-  let angleOffset = 0;
   let cssWidth = 0;
   let cssHeight = 0;
   let isVisible = true;
   let rafId = null;
-  let frameCount = 0;
+  let lastTime = 0;
+  let elapsed = 0;
+
+  // Estado interpolado suavemente (0..1)
+  const state = {
+    alertT: 0,
+    meshT: 0,
+    angle: 2.5
+  };
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function mixRgb(c1, c2, t) {
+    const r = Math.round(lerp(c1[0], c2[0], t));
+    const g = Math.round(lerp(c1[1], c2[1], t));
+    const b = Math.round(lerp(c1[2], c2[2], t));
+    return `rgb(${r}, ${g}, ${b})`;
+  }
 
   function resizeCanvas() {
     const parent = canvas.parentElement;
@@ -98,7 +140,7 @@ function initPostureSimulator() {
     canvas.height = Math.round(cssHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (reducedMotionQuery.matches) {
-      drawSkeleton(false);
+      renderFrame(0);
     }
   }
 
@@ -108,84 +150,86 @@ function initPostureSimulator() {
   function drawCalibrationAxis(w, h) {
     const centerX = w / 2;
 
-    // Eje vertical de plomada (firma visual)
     ctx.save();
     ctx.setLineDash([4, 6]);
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(244, 244, 245, 0.22)';
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.34)';
     ctx.beginPath();
     ctx.moveTo(centerX, 18);
     ctx.lineTo(centerX, h - 18);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Marcas de calibración a lo largo del eje
-    ctx.strokeStyle = 'rgba(244, 244, 245, 0.16)';
-    for (let y = 32; y < h - 24; y += 36) {
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.24)';
+    for (let y = 34; y < h - 22; y += 34) {
       ctx.beginPath();
       ctx.moveTo(centerX - 6, y);
       ctx.lineTo(centerX + 6, y);
       ctx.stroke();
     }
 
-    // Etiqueta superior de eje 0°
-    ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillStyle = 'rgba(161, 161, 170, 0.8)';
+    ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
     ctx.fillText('EJE 0°', centerX + 10, 26);
     ctx.restore();
   }
 
-  function drawSkeleton(advance = true) {
+  function renderFrame(dt) {
     const w = cssWidth;
     const h = cssHeight;
     if (!w || !h) return;
 
+    const targetAlert = mode === 'alert' ? 1 : 0;
+    const targetMesh = mode === 'mesh' ? 1 : 0;
+    const factor = reducedMotionQuery.matches ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 6.5);
+
+    state.alertT = lerp(state.alertT, targetAlert, factor);
+    state.meshT = lerp(state.meshT, targetMesh, factor);
+    elapsed += reducedMotionQuery.matches ? 0 : Math.min(dt, 0.05);
+
     ctx.clearRect(0, 0, w, h);
 
-    if (advance && !reducedMotionQuery.matches) {
-      angleOffset += 0.028;
-    }
-
     const scale = Math.min(1, h / 300, w / 340);
-    const sway = reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 5 * scale;
-    const baseNeckY = h * 0.36;
-    const alertShift = mode === 'alert'
-      ? (18 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset * 2.5) * 6)) * scale
-      : 0;
-    const lateralLean = mode === 'alert' ? 16 * scale : 0;
+    // Respiración suave y natural (sin balanceo robótico lateral)
+    const breath = reducedMotionQuery.matches ? 0 : Math.sin(elapsed * 1.45) * 2.2 * scale;
+    const microSway = reducedMotionQuery.matches ? 0 : Math.sin(elapsed * 0.85) * 1.8 * scale;
 
-    const neckX = w / 2 + sway + lateralLean * 0.6;
-    const neckY = baseNeckY + alertShift;
+    const baseNeckY = h * 0.35;
+    const alertSlouch = state.alertT * 20 * scale;
+    const lateralLean = state.alertT * 18 * scale;
 
-    const headX = neckX + lateralLean * 0.7;
+    const neckX = w / 2 + microSway + lateralLean * 0.55;
+    const neckY = baseNeckY + alertSlouch + breath * 0.5;
+
+    const headX = neckX + lateralLean * 0.72;
     const headY = neckY - 40 * scale;
 
-    const leftShoulderX = w / 2 - 62 * scale + sway;
-    const rightShoulderX = w / 2 + 62 * scale + sway;
-    const leftShoulderY = neckY + (mode === 'alert' ? 20 : 26) * scale;
-    const rightShoulderY = neckY + (mode === 'alert' ? 34 : 26) * scale;
+    const leftShoulderX = w / 2 - 64 * scale + microSway * 0.6;
+    const rightShoulderX = w / 2 + 64 * scale + microSway * 0.6;
+    const leftShoulderY = neckY + lerp(26, 18, state.alertT) * scale + breath;
+    const rightShoulderY = neckY + lerp(26, 34, state.alertT) * scale + breath;
 
-    const leftElbowX = leftShoulderX - 30 * scale;
+    const leftElbowX = leftShoulderX - 28 * scale;
     const leftElbowY = leftShoulderY + 56 * scale;
-    const rightElbowX = rightShoulderX + 30 * scale;
+    const rightElbowX = rightShoulderX + 28 * scale;
     const rightElbowY = rightShoulderY + 56 * scale;
 
-    const leftWristX = leftElbowX - 12 * scale;
+    const leftWristX = leftElbowX - 10 * scale;
     const leftWristY = leftElbowY + 42 * scale;
-    const rightWristX = rightElbowX + 12 * scale;
+    const rightWristX = rightElbowX + 10 * scale;
     const rightWristY = rightElbowY + 42 * scale;
 
-    const spineX = w / 2 + sway * 0.5;
-    const spineY = baseNeckY + 110 * scale;
+    const spineX = w / 2 + microSway * 0.35;
+    const spineY = baseNeckY + 112 * scale;
 
-    const leftHipX = w / 2 - 34 * scale + sway * 0.4;
-    const rightHipX = w / 2 + 34 * scale + sway * 0.4;
+    const leftHipX = w / 2 - 34 * scale;
+    const rightHipX = w / 2 + 34 * scale;
     const hipY = spineY + 14 * scale;
 
-    // Retícula técnica opcional en modo MediaPipe
-    if (mode === 'mesh') {
-      ctx.lineWidth = 0.5;
-      ctx.strokeStyle = 'rgba(96, 165, 250, 0.16)';
+    // Retícula técnica con aparición/desaparición suave (alpha = state.meshT)
+    if (state.meshT > 0.01) {
+      ctx.lineWidth = 0.75;
+      ctx.strokeStyle = `rgba(96, 165, 250, ${(0.22 * state.meshT).toFixed(3)})`;
       const step = Math.max(20, Math.round(28 * scale));
       for (let i = 0; i < w; i += step) {
         ctx.beginPath();
@@ -203,20 +247,32 @@ function initPostureSimulator() {
 
     drawCalibrationAxis(w, h);
 
-    // Colores semánticos planos (sin halos)
-    let strokeColor = '#4ADE80';
-    let jointColor = '#A78BFA';
+    // Mezcla suave de colores semánticos
+    const okRgb = [74, 222, 128];     // #4ADE80
+    const meshRgb = [96, 165, 250];   // #60A5FA
+    const alertRgb = [248, 113, 113]; // #F87171
 
-    if (mode === 'alert') {
-      strokeColor = '#F87171';
-      jointColor = '#FBBF24';
-    } else if (mode === 'mesh') {
-      strokeColor = '#60A5FA';
-      jointColor = '#A78BFA';
+    const baseStroke = [
+      lerp(okRgb[0], meshRgb[0], state.meshT),
+      lerp(okRgb[1], meshRgb[1], state.meshT),
+      lerp(okRgb[2], meshRgb[2], state.meshT)
+    ];
+    const strokeColor = mixRgb(baseStroke, alertRgb, state.alertT);
+    const jointColor = mixRgb([196, 181, 253], [251, 191, 36], state.alertT);
+
+    // Arco de desviación cervical desde el eje 0°
+    if (state.alertT > 0.05) {
+      ctx.beginPath();
+      ctx.arc(neckX, neckY, 26 * scale, -Math.PI / 2, -Math.PI / 2 + state.alertT * 0.55);
+      ctx.strokeStyle = `rgba(248, 113, 113, ${(0.75 * state.alertT).toFixed(3)})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
     }
 
-    // Líneas del esqueleto
-    ctx.lineWidth = Math.max(2, 2.6 * scale);
+    // Esqueleto
+    ctx.lineWidth = Math.max(2.2, 2.8 * scale);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     ctx.strokeStyle = strokeColor;
 
     ctx.beginPath();
@@ -244,10 +300,10 @@ function initPostureSimulator() {
     ctx.beginPath();
     ctx.arc(headX, headY, 16 * scale, 0, Math.PI * 2);
     ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = Math.max(1.8, 2.2 * scale);
+    ctx.lineWidth = Math.max(2, 2.4 * scale);
     ctx.stroke();
 
-    // Puntos clave (landmarks)
+    // Landmarks
     const joints = [
       { x: neckX, y: neckY },
       { x: leftShoulderX, y: leftShoulderY },
@@ -261,47 +317,49 @@ function initPostureSimulator() {
       { x: rightHipX, y: hipY }
     ];
 
-    const jointRadius = Math.max(3.2, 4.5 * scale);
+    const jointRadius = Math.max(3.5, 4.8 * scale);
     joints.forEach((joint) => {
       ctx.beginPath();
       ctx.arc(joint.x, joint.y, jointRadius, 0, Math.PI * 2);
       ctx.fillStyle = jointColor;
       ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = '#0D1014';
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#090C10';
       ctx.stroke();
     });
 
-    // Lectura de ángulo cervical
-    const angleVal = mode === 'alert'
-      ? Math.round(17 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 3))
-      : Math.round(3 + (reducedMotionQuery.matches ? 0 : Math.abs(Math.sin(angleOffset)) * 2));
+    // Lectura suave de grados
+    const targetAngle = lerp(2.5, 18.0, state.alertT) + (reducedMotionQuery.matches ? 0 : Math.sin(elapsed * 1.45) * 0.6);
+    state.angle = lerp(state.angle, targetAngle, factor);
+    const roundedAngle = Math.round(state.angle);
 
-    ctx.font = `600 ${Math.max(10, Math.round(11 * scale))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.font = `700 ${Math.max(11, Math.round(12 * scale))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
     ctx.fillStyle = strokeColor;
-    ctx.fillText(`${angleVal}°`, neckX + 20 * scale, neckY + 4 * scale);
+    ctx.fillText(`${roundedAngle}°`, neckX + 20 * scale, neckY + 4 * scale);
 
-    frameCount += 1;
-    if (angleReadout && (frameCount % 8 === 0 || !advance)) {
-      angleReadout.textContent = `${angleVal}°`;
+    if (angleReadout) {
+      angleReadout.textContent = `${roundedAngle}°`;
     }
   }
 
-  function loop() {
+  function loop(now) {
     if (!isVisible || reducedMotionQuery.matches) {
       rafId = null;
       return;
     }
-    drawSkeleton(true);
+    const dt = lastTime ? (now - lastTime) / 1000 : 0.016;
+    lastTime = now;
+    renderFrame(dt);
     rafId = requestAnimationFrame(loop);
   }
 
   function startAnimation() {
     if (reducedMotionQuery.matches) {
-      drawSkeleton(false);
+      renderFrame(0);
       return;
     }
     if (!rafId && isVisible) {
+      lastTime = performance.now();
       rafId = requestAnimationFrame(loop);
     }
   }
@@ -328,7 +386,7 @@ function initPostureSimulator() {
   reducedMotionQuery.addEventListener('change', () => {
     if (reducedMotionQuery.matches) {
       stopAnimation();
-      drawSkeleton(false);
+      renderFrame(0);
     } else {
       startAnimation();
     }
@@ -360,7 +418,9 @@ function initPostureSimulator() {
         }
       }
 
-      drawSkeleton(false);
+      if (reducedMotionQuery.matches) {
+        renderFrame(0);
+      }
     });
   });
 }

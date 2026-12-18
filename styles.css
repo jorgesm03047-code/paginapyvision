@@ -1,54 +1,59 @@
 /* ==========================================================================
-   PyVision — Sistema Editorial-Clínico (Opción A)
-   Fondo papel cálido / carbón, tinta grafito y un único acento sólido.
+   PyVision — Sistema de Alto Contraste (Claro nítido + Obsidiana PySide6)
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Superficies */
-  --bg: #FAF9F6;
+  /* Superficies (blanco puro + neutrales fríos con separación clara) */
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-muted: #F2F0EB;
-  --surface-inverse: #14171A;
+  --surface-muted: #F3F5F8;
+  --surface-inverse: #0D1117;
+  --surface-inverse-elevated: #161B22;
 
-  /* Texto */
-  --ink: #18181B;
-  --ink-secondary: #52525B;
-  --ink-inverse: #F4F4F5;
-  --ink-inverse-muted: #A1A1AA;
+  /* Texto de alto contraste (WCAG AAA en cuerpo) */
+  --ink: #0B0E14;
+  --ink-secondary: #3B4252;
+  --ink-inverse: #F8FAFC;
+  --ink-inverse-muted: #CBD5E1;
 
-  /* Acento único de marca (sólido, sin gradientes) */
-  --accent: #6D28D9;
-  --accent-hover: #5B21B6;
-  --accent-soft: #F3EFFC;
+  /* Acento de marca sólido con alto contraste sobre blanco y oscuro */
+  --accent: #5B21B6;
+  --accent-hover: #4C1D95;
+  --accent-text: #5B21B6;
+  --accent-soft: #EDE9FE;
   --accent-ink: #FFFFFF;
 
-  /* Estados biomecánicos (uso estrictamente semántico) */
+  /* Estados biomecánicos */
   --state-ok: #15803D;
-  --state-ok-bg: #ECFDF3;
+  --state-ok-bg: #DCFCE7;
   --state-warn: #B45309;
-  --state-warn-bg: #FFFBEB;
+  --state-warn-bg: #FEF3C7;
   --state-alert: #B91C1C;
-  --state-alert-bg: #FEF2F2;
+  --state-alert-bg: #FEE2E2;
   --state-info: #1D4ED8;
-  --state-info-bg: #EFF6FF;
+  --state-info-bg: #DBEAFE;
 
-  /* Líneas y bordes */
-  --border: #E4E0D8;
-  --border-strong: #CFC9BE;
-  --border-inverse: #272B33;
+  /* Líneas, pistas y elevación sutil */
+  --border: #D5DBE3;
+  --border-strong: #AEB7C4;
+  --border-inverse: #2A3342;
+  --track-bg: #DFE4EC;
+  --shadow-card: 0 1px 2px rgba(11, 14, 20, 0.05), 0 8px 24px rgba(11, 14, 20, 0.06);
+  --shadow-lift: 0 6px 20px rgba(11, 14, 20, 0.1);
 
   /* Geometría y escala */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --max-width: 1160px;
   --header-height: 72px;
 
-  /* Tipografía */
+  /* Tipografía y curvas de movimiento */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   accent-color: var(--accent);
 }
@@ -56,33 +61,41 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #111315;
-  --surface: #181B1F;
-  --surface-muted: #1F2328;
-  --surface-inverse: #0B0D0F;
+  /* Obsidiana con 3 niveles claramente diferenciados */
+  --bg: #0B0D11;
+  --surface: #13171F;
+  --surface-muted: #1B212C;
+  --surface-inverse: #090B0E;
+  --surface-inverse-elevated: #141922;
 
-  --ink: #F4F4F5;
-  --ink-secondary: #A1A1AA;
-  --ink-inverse: #F4F4F5;
-  --ink-inverse-muted: #A1A1AA;
+  /* Texto nítido de alto contraste */
+  --ink: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-inverse: #F8FAFC;
+  --ink-inverse-muted: #CBD5E1;
 
-  --accent: #A78BFA;
-  --accent-hover: #C4B5FD;
-  --accent-soft: rgba(167, 139, 250, 0.14);
-  --accent-ink: #111315;
+  /* Acento violeta vibrante con texto blanco (5.7:1) y texto claro (10.1:1) */
+  --accent: #7C3AED;
+  --accent-hover: #6D28D9;
+  --accent-text: #C4B5FD;
+  --accent-soft: rgba(139, 92, 246, 0.2);
+  --accent-ink: #FFFFFF;
 
   --state-ok: #4ADE80;
-  --state-ok-bg: rgba(74, 222, 128, 0.12);
+  --state-ok-bg: rgba(34, 197, 94, 0.16);
   --state-warn: #FBBF24;
-  --state-warn-bg: rgba(251, 191, 36, 0.12);
+  --state-warn-bg: rgba(245, 158, 11, 0.16);
   --state-alert: #F87171;
-  --state-alert-bg: rgba(248, 113, 113, 0.12);
+  --state-alert-bg: rgba(239, 68, 68, 0.16);
   --state-info: #60A5FA;
-  --state-info-bg: rgba(96, 165, 250, 0.12);
+  --state-info-bg: rgba(59, 130, 246, 0.16);
 
-  --border: #2B3038;
-  --border-strong: #3E4551;
-  --border-inverse: #1F2328;
+  --border: #2C3545;
+  --border-strong: #475569;
+  --border-inverse: #283140;
+  --track-bg: #263040;
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
 /* ==========================================================================
@@ -110,7 +123,7 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   overflow-x: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
 ::selection {
@@ -138,6 +151,18 @@ section[id] {
   font-variant-numeric: tabular-nums;
 }
 
+/* Animación progresiva de secciones (solo cuando JS activa .js-motion; visible si JS falla) */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Accesibilidad: skip link y foco visible */
 .skip-link {
   position: fixed;
@@ -152,7 +177,7 @@ section[id] {
   border-radius: var(--radius-sm);
   text-decoration: none;
   transform: translateY(-160%);
-  transition: transform 0.2s ease;
+  transition: transform 0.25s var(--ease-out);
 }
 
 .skip-link:focus {
@@ -162,7 +187,7 @@ section[id] {
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
 }
 
@@ -176,7 +201,7 @@ button:focus-visible,
   z-index: 1000;
   background-color: var(--bg);
   border-bottom: 1px solid var(--border);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
 }
 
 .nav-container {
@@ -230,7 +255,7 @@ button:focus-visible,
   font-weight: 600;
   font-size: 0.925rem;
   padding: 8px 0;
-  transition: color 0.15s ease;
+  transition: color 0.2s var(--ease-out);
 }
 
 .nav-link::after {
@@ -240,10 +265,10 @@ button:focus-visible,
   right: 0;
   bottom: 0;
   height: 2px;
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.2s ease;
+  transition: transform 0.28s var(--ease-out);
 }
 
 .nav-link:hover,
@@ -263,42 +288,50 @@ button:focus-visible,
   justify-content: center;
   width: 40px;
   height: 40px;
-  background-color: transparent;
+  background-color: var(--surface-muted);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   cursor: pointer;
   color: var(--ink);
   position: relative;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .theme-toggle:hover {
-  background-color: var(--surface-muted);
   border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
 }
 
 .theme-toggle svg {
   width: 18px;
   height: 18px;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.28s var(--ease-out), transform 0.35s var(--ease-out);
 }
 
 .theme-toggle .icon-sun {
   position: absolute;
   opacity: 0;
+  transform: rotate(-45deg);
 }
 
 .theme-toggle .icon-moon {
   opacity: 1;
+  transform: rotate(0deg);
 }
 
 [data-theme="dark"] .theme-toggle .icon-sun {
   opacity: 1;
+  transform: rotate(0deg);
 }
 
 [data-theme="dark"] .theme-toggle .icon-moon {
   opacity: 0;
+  transform: rotate(45deg);
 }
 
 /* Botones principales y secundarios */
@@ -308,7 +341,7 @@ button:focus-visible,
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 10px 22px;
   background-color: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
@@ -317,12 +350,18 @@ button:focus-visible,
   text-decoration: none;
   border: 1px solid var(--accent);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
 }
 
 .btn-secondary {
@@ -331,21 +370,26 @@ button:focus-visible,
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 10px 22px;
   background-color: var(--surface);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.925rem;
   border-radius: var(--radius-sm);
   text-decoration: none;
   border: 1px solid var(--border-strong);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .btn-secondary:hover {
   background-color: var(--surface-muted);
-  border-color: var(--ink-secondary);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
 }
 
 /* Menú móvil */
@@ -355,7 +399,7 @@ button:focus-visible,
   justify-content: center;
   width: 44px;
   height: 44px;
-  background: transparent;
+  background: var(--surface-muted);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -366,11 +410,11 @@ button:focus-visible,
   display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(17, 19, 21, 0.55);
+  background-color: rgba(11, 13, 17, 0.65);
   z-index: 1090;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.28s var(--ease-out);
 }
 
 .mobile-menu-overlay.active {
@@ -394,7 +438,7 @@ button:focus-visible,
   gap: 6px;
   overflow-y: auto;
   transform: translateX(100%);
-  transition: transform 0.25s ease;
+  transition: transform 0.32s var(--ease-out);
 }
 
 .mobile-menu-panel.active {
@@ -410,7 +454,7 @@ button:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
+  background: var(--surface-muted);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -425,13 +469,13 @@ button:focus-visible,
   font-weight: 600;
   font-size: 1rem;
   border-radius: var(--radius-sm);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
   background-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .mobile-nav-divider {
@@ -456,7 +500,7 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   SECCIÓN 1: HERO EDITORIAL + VISOR BIOMECÁNICO
+   SECCIÓN 1: HERO + VISOR BIOMECÁNICO
    ========================================================================== */
 
 .hero-section {
@@ -471,9 +515,8 @@ button:focus-visible,
   align-items: center;
 }
 
-/* Firma visual: línea de eje vertical (plomada postural) */
 .hero-left {
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--accent);
   padding-left: 24px;
 }
 
@@ -487,16 +530,16 @@ button:focus-visible,
 .spec-tag {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
+  font-weight: 700;
+  color: var(--ink);
   background-color: var(--surface-muted);
   border: 1px solid var(--border);
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
 }
 
 .hero-title {
-  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-size: clamp(2.15rem, 4vw, 3.15rem);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -536,13 +579,14 @@ button:focus-visible,
   font-weight: 700;
 }
 
-/* Instrumento biomecánico (punto focal del hero) */
+/* Instrumento biomecánico (alto contraste sobre obsidiana) */
 .monitor-panel {
   background-color: var(--surface-inverse);
   color: var(--ink-inverse);
   border: 1px solid var(--border-inverse);
   border-radius: var(--radius-lg);
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .monitor-header {
@@ -551,9 +595,10 @@ button:focus-visible,
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
+  background-color: var(--surface-inverse-elevated);
   border-bottom: 1px solid var(--border-inverse);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
 }
 
 .monitor-label {
@@ -564,25 +609,29 @@ button:focus-visible,
 .monitor-status {
   font-weight: 700;
   color: #4ADE80;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
-  background-color: rgba(74, 222, 128, 0.12);
+  background-color: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  transition: color 0.25s var(--ease-out), background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
 }
 
 .monitor-status[data-state="mesh"] {
   color: #60A5FA;
-  background-color: rgba(96, 165, 250, 0.14);
+  background-color: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.4);
 }
 
 .monitor-status[data-state="alert"] {
-  color: #F87171;
-  background-color: rgba(248, 113, 113, 0.14);
+  color: #FCA5A5;
+  background-color: rgba(239, 68, 68, 0.22);
+  border-color: rgba(248, 113, 113, 0.45);
 }
 
 .monitor-stage {
   position: relative;
   height: 330px;
-  background-color: #0D1014;
+  background-color: #090C10;
 }
 
 .pose-mesh-canvas {
@@ -598,7 +647,7 @@ button:focus-visible,
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--border-inverse);
   border-bottom: 1px solid var(--border-inverse);
-  background-color: #13171D;
+  background-color: var(--surface-inverse-elevated);
 }
 
 .readout-cell {
@@ -611,14 +660,14 @@ button:focus-visible,
 }
 
 .readout-key {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: var(--ink-inverse-muted);
   margin-bottom: 2px;
 }
 
 .readout-val {
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--ink-inverse);
   font-variant-numeric: tabular-nums;
@@ -635,30 +684,31 @@ button:focus-visible,
 .control-btn {
   min-height: 40px;
   padding: 8px 10px;
-  background-color: transparent;
+  background-color: var(--surface-inverse-elevated);
   color: var(--ink-inverse-muted);
   border: 1px solid var(--border-inverse);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: 0.825rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .control-btn:hover {
   color: var(--ink-inverse);
-  border-color: #4B5563;
+  border-color: #64748B;
+  transform: translateY(-1px);
 }
 
 .control-btn.active {
-  background-color: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
+  background-color: #7C3AED;
+  color: #FFFFFF;
+  border-color: #7C3AED;
 }
 
 /* ==========================================================================
-   ENCABEZADOS DE SECCIÓN (SIN EYEBROWS EN MAYÚSCULAS ESPACIADAS)
+   ENCABEZADOS DE SECCIÓN
    ========================================================================== */
 
 .section-block {
@@ -678,8 +728,8 @@ button:focus-visible,
 .section-kicker {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--accent-text);
   margin-bottom: 8px;
   display: inline-block;
 }
@@ -700,7 +750,7 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   SECCIÓN 2: INTERFAZ REAL DE PYSIDE6 (CAPTURAS DEL VIDEO DEMO)
+   SECCIÓN 2: INTERFAZ REAL DE PYSIDE6 (CAPTURAS CON TRANSICIÓN SUAVE)
    ========================================================================== */
 
 .showcase-frame {
@@ -709,6 +759,7 @@ button:focus-visible,
   border-radius: var(--radius-lg);
   overflow: hidden;
   margin-bottom: 40px;
+  box-shadow: var(--shadow-card);
 }
 
 .showcase-toolbar {
@@ -729,7 +780,7 @@ button:focus-visible,
 }
 
 .showcase-tab {
-  min-height: 38px;
+  min-height: 40px;
   padding: 6px 14px;
   background-color: transparent;
   color: var(--ink-secondary);
@@ -739,7 +790,7 @@ button:focus-visible,
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
 
 .showcase-tab:hover {
@@ -748,15 +799,15 @@ button:focus-visible,
 }
 
 .showcase-tab.active {
-  background-color: var(--surface);
-  color: var(--ink);
-  border-color: var(--border-strong);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
 .showcase-video-link {
   font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--accent-text);
   text-decoration: none;
   padding: 6px 8px;
 }
@@ -766,7 +817,8 @@ button:focus-visible,
 }
 
 .showcase-viewport {
-  background-color: #0D1014;
+  background-color: #090C10;
+  position: relative;
 }
 
 .showcase-panel {
@@ -775,6 +827,18 @@ button:focus-visible,
 
 .showcase-panel.active {
   display: block;
+  animation: panelFadeIn 0.35s var(--ease-out);
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .showcase-panel img {
@@ -786,13 +850,17 @@ button:focus-visible,
 
 .showcase-caption {
   padding: 14px 18px;
-  font-size: 0.9rem;
+  font-size: 0.925rem;
   color: var(--ink-secondary);
   background-color: var(--surface);
   border-top: 1px solid var(--border);
 }
 
-/* Módulos en rejilla editorial con divisores finos (sin tarjetas pesadas) */
+.showcase-caption strong {
+  color: var(--ink);
+}
+
+/* Módulos en rejilla editorial con divisores claros */
 .modules-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -800,9 +868,8 @@ button:focus-visible,
 }
 
 .module-item {
-  padding: 24px 20px 8px 0;
+  padding: 24px 20px 8px 20px;
   border-right: 1px solid var(--border);
-  padding-left: 20px;
 }
 
 .module-item:first-child {
@@ -827,7 +894,7 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   SECCIÓN 3: CARACTERÍSTICAS TÉCNICAS (FICHA 2x2 SIN ICON TILES)
+   SECCIÓN 3: CARACTERÍSTICAS TÉCNICAS
    ========================================================================== */
 
 .specs-grid {
@@ -842,6 +909,11 @@ button:focus-visible,
   background-color: var(--surface);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.spec-cell:hover {
+  background-color: var(--surface-muted);
 }
 
 .spec-cell-head {
@@ -852,7 +924,7 @@ button:focus-visible,
 }
 
 .spec-icon {
-  color: var(--accent);
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
@@ -893,7 +965,7 @@ button:focus-visible,
 
 .problem-summary {
   padding-left: 16px;
-  border-left: 2px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
   color: var(--ink);
   font-weight: 600;
 }
@@ -903,17 +975,18 @@ button:focus-visible,
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 28px;
+  box-shadow: var(--shadow-card);
 }
 
 .tension-sheet h3 {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 6px;
 }
 
 .tension-sheet-sub {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--ink-secondary);
   margin-bottom: 24px;
 }
@@ -945,7 +1018,7 @@ button:focus-visible,
 }
 
 .tension-pct--primary {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tension-pct--info {
@@ -958,15 +1031,21 @@ button:focus-visible,
 
 .tension-track {
   width: 100%;
-  height: 10px;
-  background-color: var(--surface-muted);
-  border-radius: 4px;
+  height: 12px;
+  background-color: var(--track-bg);
+  border-radius: 6px;
   overflow: hidden;
 }
 
 .tension-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: 6px;
+  transform-origin: left center;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.js-motion .tension-sheet:not(.is-revealed) .tension-fill {
+  transform: scaleX(0);
 }
 
 .tension-fill--primary {
@@ -985,7 +1064,7 @@ button:focus-visible,
 }
 
 .tension-note {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--ink-secondary);
   margin-top: 6px;
 }
@@ -1043,6 +1122,7 @@ button:focus-visible,
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .ods-table th {
@@ -1087,7 +1167,7 @@ button:focus-visible,
 
 .dl-hero-inner {
   max-width: 740px;
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--accent);
   padding-left: 24px;
 }
 
@@ -1124,6 +1204,7 @@ button:focus-visible,
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 28px;
+  box-shadow: var(--shadow-card);
 }
 
 .dl-panel-head {
@@ -1169,15 +1250,15 @@ button:focus-visible,
   right: 10px;
   min-height: 32px;
   padding: 4px 12px;
-  background-color: #272B33;
+  background-color: #273040;
   color: var(--ink-inverse);
-  border: 1px solid #3E4551;
+  border: 1px solid #475569;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
 
 .copy-cmd-btn:hover {
@@ -1190,7 +1271,6 @@ button:focus-visible,
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .dl-req-list li {
@@ -1219,6 +1299,7 @@ button:focus-visible,
   background-color: var(--surface-inverse);
   color: var(--ink-inverse);
   padding: 56px 0 36px;
+  border-top: 1px solid var(--border-inverse);
 }
 
 .footer-grid {
@@ -1340,12 +1421,13 @@ button:focus-visible,
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-inverse);
   color: var(--ink-inverse-muted);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .footer-social-link:hover {
   color: var(--ink-inverse);
-  border-color: var(--ink-inverse-muted);
+  border-color: var(--ink-inverse);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -1355,6 +1437,15 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .js-motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-motion .tension-sheet:not(.is-revealed) .tension-fill {
+    transform: none;
   }
 
   *,
@@ -1453,7 +1544,6 @@ button:focus-visible,
     padding: 24px 20px;
   }
 
-  /* Tabla ODS adaptable a móvil */
   .ods-table,
   .ods-table tbody,
   .ods-table tr,
