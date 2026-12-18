@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initProgressiveReveal();
   initCountUpNumbers();
   initPostureSimulator();
-  initDotSphere();
   initLightbox();
   initScrollSpy();
   initCopyInstallCommand();
@@ -555,114 +554,7 @@ function initPostureSimulator() {
 }
 
 /**
- * 3. ESFERA 3D DE PUNTOS ROTANDO (Inspirada en OpenCode, en Azul Cobalto)
- */
-function initDotSphere() {
-  const canvas = document.getElementById('sphereCanvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0;
-  let h = 0;
-  let rotY = 0;
-  let rotX = 0.28;
-  let hoverBoost = 0;
-
-  // Generar puntos en una esfera (Fibonacci sphere)
-  const points = [];
-  const total = 260;
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < total; i++) {
-    const y = 1 - (i / (total - 1)) * 2;
-    const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = golden * i;
-    points.push({
-      x: Math.cos(theta) * radiusAtY,
-      y,
-      z: Math.sin(theta) * radiusAtY
-    });
-  }
-
-  function syncSize() {
-    const rect = canvas.getBoundingClientRect();
-    const nw = Math.round(rect.width);
-    const nh = Math.round(rect.height);
-    if (!nw || !nh) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(nw * dpr) || canvas.height !== Math.round(nh * dpr)) {
-      w = nw;
-      h = nh;
-      canvas.width = Math.round(nw * dpr);
-      canvas.height = Math.round(nh * dpr);
-    }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  canvas.parentElement?.addEventListener('mouseenter', () => { hoverBoost = 1; });
-  canvas.parentElement?.addEventListener('mouseleave', () => { hoverBoost = 0; });
-
-  function draw() {
-    syncSize();
-    if (w && h) {
-      ctx.clearRect(0, 0, w, h);
-
-      const cx = w / 2;
-      const cy = h / 2 - 6;
-      const r = Math.min(w, h) * 0.34;
-
-      // Base circular sutil
-      const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r * 1.15);
-      grad.addColorStop(0, 'rgba(96, 165, 250, 0.14)');
-      grad.addColorStop(0.7, 'rgba(15, 23, 42, 0.65)');
-      grad.addColorStop(1, 'rgba(7, 10, 16, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r * 1.15, 0, Math.PI * 2);
-      ctx.fill();
-
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX);
-      const sinX = Math.sin(rotX);
-
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        // Rotar en Y
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.x * sinY + p.z * cosY;
-        // Rotar en X
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = p.y * sinX + z1 * cosX;
-
-        const depth = (z2 + 1.2) / 2.2;
-        if (depth <= 0.08) continue;
-
-        const px = cx + x1 * r;
-        const py = cy + y2 * r;
-        const dotR = 0.8 + depth * 1.65;
-        const alpha = Math.min(1, Math.pow(depth, 1.8));
-
-        ctx.beginPath();
-        ctx.arc(px, py, dotR, 0, Math.PI * 2);
-        ctx.fillStyle = depth > 0.72
-          ? `rgba(248, 250, 252, ${alpha.toFixed(3)})`
-          : `rgba(96, 165, 250, ${(alpha * 0.85).toFixed(3)})`;
-        ctx.fill();
-      }
-    }
-
-    if (!reducedMotion) {
-      rotY += 0.008 + hoverBoost * 0.012;
-      requestAnimationFrame(draw);
-    }
-  }
-
-  draw();
-}
-
-/**
- * 3B. LIGHTBOX NATIVO PARA AMPLIAR CAPTURAS REALES DE PYSIDE6
+ * 3. LIGHTBOX NATIVO PARA AMPLIAR CAPTURAS REALES DE PYSIDE6
  */
 function initLightbox() {
   const dialog = document.getElementById('lightboxDialog');

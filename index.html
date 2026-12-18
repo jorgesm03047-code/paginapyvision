@@ -248,16 +248,21 @@
         <!-- SECCIÓN 2: INTERFAZ REAL DE PYSIDE6 (GALERÍA ANIMADA ESTILO OPENCODE) -->
         <section class="arch-section arch-section--tinted" id="interface">
           <div class="section-inner">
-            <div class="section-head" data-reveal>
-              <span class="section-kicker">Aplicación de escritorio en PySide6</span>
-              <h2 class="section-title">La interfaz real en funcionamiento</h2>
-              <p class="section-lead">
-                Equilibra salud postural y productividad sin cambiar de ventana: temporizador, visión artificial,
-                objetivos diarios y analíticas de progreso. Haz clic en cualquier captura para verla en alta resolución.
-              </p>
+            <div class="section-head section-head--row" data-reveal>
+              <div>
+                <span class="section-kicker">Aplicación de escritorio en PySide6</span>
+                <h2 class="section-title">La interfaz real en funcionamiento</h2>
+                <p class="section-lead">
+                  Pasa el cursor sobre cualquier vista para expandirla al instante, o haz clic para verla a pantalla
+                  completa.
+                </p>
+              </div>
+              <a href="https://youtu.be/Mor66PTG8VI" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+                Ver demo en YouTube
+              </a>
             </div>
 
-            <!-- Galería horizontal animada estilo OpenCode -->
+            <!-- Galería interactiva expansible al pasar el mouse -->
             <div class="oc-gallery" data-reveal>
               <article class="oc-card">
                 <button type="button" class="oc-card-stage oc-card-stage--tilt-left"
@@ -313,19 +318,6 @@
                   <h3>Estadísticas</h3>
                   <p>Mapa de calor anual de hábitos posturales, proporción diaria de buena postura y tendencia por
                     sesión.</p>
-                </div>
-              </article>
-
-              <article class="oc-card">
-                <a href="https://youtu.be/Mor66PTG8VI" target="_blank" rel="noopener noreferrer"
-                  class="oc-card-stage oc-card-stage--sphere" aria-label="Ver demostración completa en YouTube">
-                  <canvas id="sphereCanvas" class="oc-sphere-canvas" aria-hidden="true"></canvas>
-                  <span class="oc-stage-pill oc-stage-pill--info">YouTube 1080p</span>
-                </a>
-                <div class="oc-card-body">
-                  <h3>Demo completa</h3>
-                  <p>Observa PyVision funcionando en tiempo real con detección postural, pausas activas y estadísticas.
-                  </p>
                 </div>
               </article>
             </div>
