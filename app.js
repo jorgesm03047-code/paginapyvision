@@ -9,8 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMockupTelemetry();
   initScrollSpy();
   initCopyInstallCommand();
-  initDownloadPage();
-  initHashCopy();
   initMobileMenu();
   // Only enable 3D tilt on non-touch devices
   if (!('ontouchstart' in window)) {
@@ -431,80 +429,7 @@ function initCopyInstallCommand() {
 }
 
 /**
- * 4. DOWNLOAD PAGE — OS Detection & Card Highlight
- */
-function initDownloadPage() {
-  const chip = document.getElementById('osDetectChip');
-  const cardWindows = document.getElementById('cardWindows');
-  const cardMacOS = document.getElementById('cardMacOS');
-  const winBadge = document.getElementById('winRecommended');
-  const macBadge = document.getElementById('macRecommended');
-
-  if (!chip) return; // Not on download page
-
-  const ua = navigator.userAgent.toLowerCase();
-  const isMac = /mac os x|macintosh/.test(ua) && !/iphone|ipad/.test(ua);
-  const isWindows = /windows/.test(ua);
-
-  if (isMac) {
-    chip.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg> Tu sistema: macOS — Descarga recomendada disponible';
-    chip.classList.add('detected-macos');
-    if (cardMacOS) cardMacOS.classList.add('is-recommended');
-    if (macBadge) macBadge.style.display = 'flex';
-  } else if (isWindows) {
-    chip.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg> Tu sistema: Windows — Descarga recomendada disponible';
-    chip.classList.add('detected-windows');
-    if (cardWindows) cardWindows.classList.add('is-recommended');
-    if (winBadge) winBadge.style.display = 'flex';
-  } else {
-    chip.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg> Sistema Linux detectado — Versión en desarrollo';
-  }
-}
-
-/**
- * 5. HASH COPY — Copy SHA-256 to clipboard with toast notification
- */
-function initHashCopy() {
-  const toast = document.getElementById('dlToast');
-  const copyBtns = document.querySelectorAll('.dl-hash-copy');
-
-  if (!copyBtns.length) return;
-
-  let toastTimer;
-
-  copyBtns.forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const hash = btn.dataset.hash;
-      if (!hash) return;
-
-      try {
-        await navigator.clipboard.writeText(hash);
-
-        // Visual feedback on button
-        const origContent = btn.innerHTML;
-        btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.innerHTML = origContent;
-          btn.classList.remove('copied');
-        }, 2000);
-
-        // Show toast
-        if (toast) {
-          clearTimeout(toastTimer);
-          toast.classList.add('show');
-          toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
-        }
-      } catch (err) {
-        // Fallback for environments without clipboard API
-        console.warn('Clipboard API not available:', err);
-      }
-    });
-  });
-}
-
-/**
- * 6. ADVANCED 3D TILT EFFECT (Magnetic Hover)
+ * 4. ADVANCED 3D TILT EFFECT (Magnetic Hover)
  */
 function init3DTiltEffect() {
   const tiltElements = document.querySelectorAll('.tech-card, .ui-feature-box');

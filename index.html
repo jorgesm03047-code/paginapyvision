@@ -46,10 +46,8 @@
     <div class="container nav-container">
 
       <a href="index.html" class="brand-logo" aria-label="PyVision - Inicio">
-        <img src="assets/logo-pyvision.svg" alt="Logo de PyVision" class="logo-light"
-          style="height: 38px; width: auto; object-fit: contain;" />
-        <img src="assets/logo-pyvision-white.svg" alt="Logo de PyVision" class="logo-dark"
-          style="height: 38px; width: auto; object-fit: contain;" />
+        <img src="assets/logo-pyvision.svg" alt="Logo de PyVision" class="logo-light" />
+        <img src="assets/logo-pyvision-white.svg" alt="Logo de PyVision" class="logo-dark" />
       </a>
 
       <nav aria-label="Navegación principal">
@@ -162,8 +160,7 @@
             PyVision: <span class="gradient-text">Corrección de Postura</span> Inteligente
           </h1>
 
-          <h2 class="hero-subtitle hero-stagger hero-stagger-2"
-            style="font-size: 1.3rem; margin-bottom: 20px; font-weight: 600; color: var(--text-main);">
+          <h2 class="hero-subtitle hero-stagger hero-stagger-2">
             Tu asistente personal de ergonomía basado en Visión por Computadora.
           </h2>
 
@@ -238,10 +235,10 @@
          ================================================================ -->
     <section class="ui-preview-section" id="interface">
       <div class="container reveal-slide">
-        <div class="section-header" style="text-align: left; max-width: 100%;">
+        <div class="section-header section-header--left">
           <span class="section-tag">Interfaz de Usuario (Preview)</span>
-          <h2 class="section-title" style="margin-bottom: 24px;">Un moderno dashboard oscuro diseñado en PySide6</h2>
-          <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 800px;">El sistema integra todas las
+          <h2 class="section-title section-title--spaced">Un moderno dashboard oscuro diseñado en PySide6</h2>
+          <p class="section-lead">El sistema integra todas las
             herramientas necesarias para equilibrar salud y productividad en un solo lugar.</p>
         </div>
 
@@ -356,7 +353,7 @@
             </p>
           </article>
 
-          <article class="tech-card reveal-card" style="grid-column: span 3; text-align: center; padding: 30px;">
+          <article class="tech-card tech-card--wide reveal-card">
             <div class="card-icon-box card-icon-box--centered" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -366,7 +363,7 @@
               </svg>
             </div>
             <h3 class="card-title">Dashboard de Progreso</h3>
-            <p class="card-description" style="max-width: 600px; margin: 0 auto;">
+            <p class="card-description card-description--narrow">
               Analíticas e historial de postura para observar la evolución y mejora de los hábitos a lo largo del
               tiempo.
             </p>
@@ -378,60 +375,57 @@
     <!-- ================================================================
          SECTION: PROBLEMÁTICA Y JUSTIFICACIÓN
          ================================================================ -->
-    <section class="impact-banner-section" id="problem" style="background: var(--bg-card); padding: 80px 0;">
-      <div class="container banner-content reveal-slide" style="grid-template-columns: 1fr;">
-        <div class="banner-text" style="max-width: 900px; margin: 0 auto; text-align: center;">
+    <section class="impact-banner-section problem-section" id="problem">
+      <div class="container banner-content banner-content--single reveal-slide">
+        <div class="banner-text banner-text--centered">
           <h2 class="banner-heading">Problemática y Justificación Ergonómica</h2>
-          <p class="banner-subtext" style="margin-bottom: 40px;">
+          <p class="banner-subtext problem-intro">
             En México, entre el <strong>25% y el 30%</strong> de la población ocupada trabaja frente a una computadora,
             mientras que <strong>más del 85%</strong> de los estudiantes universitarios la utilizan entre 4 y 5 horas
             diarias sin hábitos posturales adecuados.
           </p>
 
-          <div
-            style="text-align: left; background: var(--bg-subtle); padding: 32px; border-radius: var(--radius-lg); border: var(--border-subtle);">
-            <h3 style="margin-bottom: 16px; color: var(--text-main);">Distribución de la Tensión Física Diaria</h3>
-            <p style="color: var(--text-muted); margin-bottom: 24px;">Estudios demuestran que los factores de riesgo
+          <div class="problem-card">
+            <h3 class="problem-card-title">Distribución de la Tensión Física Diaria</h3>
+            <p class="problem-card-desc">Estudios demuestran que los factores de riesgo
               ergonómico se distribuyen drásticamente:</p>
 
-            <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="problem-list">
               <div class="progress-bar-wrap">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                  <strong style="color: var(--text-main);">Postura</strong>
-                  <span style="color: var(--accent-purple); font-weight: bold;">50%</span>
+                <div class="progress-header">
+                  <strong class="progress-label">Postura</strong>
+                  <span class="progress-value progress-value--purple">50%</span>
                 </div>
-                <div style="width: 100%; background: rgba(123, 44, 191, 0.2); height: 12px; border-radius: 6px;">
-                  <div style="width: 50%; background: var(--accent-purple); height: 100%; border-radius: 6px;"></div>
+                <div class="progress-track progress-track--purple">
+                  <div class="progress-fill progress-fill--purple" style="width: 50%;"></div>
                 </div>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Del impacto total de riesgo.
-                </p>
+                <p class="progress-note">Del impacto total de riesgo.</p>
               </div>
 
               <div class="progress-bar-wrap">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                  <strong style="color: var(--text-main);">Duración</strong>
-                  <span style="color: var(--accent-blue); font-weight: bold;">33%</span>
+                <div class="progress-header">
+                  <strong class="progress-label">Duración</strong>
+                  <span class="progress-value progress-value--blue">33%</span>
                 </div>
-                <div style="width: 100%; background: rgba(59, 130, 246, 0.2); height: 12px; border-radius: 6px;">
-                  <div style="width: 33%; background: var(--accent-blue); height: 100%; border-radius: 6px;"></div>
+                <div class="progress-track progress-track--blue">
+                  <div class="progress-fill progress-fill--blue" style="width: 33%;"></div>
                 </div>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Debido al tiempo prolongado de
-                  exposición.</p>
+                <p class="progress-note">Debido al tiempo prolongado de exposición.</p>
               </div>
 
               <div class="progress-bar-wrap">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                  <strong style="color: var(--text-main);">Fuerza / Frecuencia</strong>
-                  <span style="color: #F59E0B; font-weight: bold;">17%</span>
+                <div class="progress-header">
+                  <strong class="progress-label">Fuerza / Frecuencia</strong>
+                  <span class="progress-value progress-value--amber">17%</span>
                 </div>
-                <div style="width: 100%; background: rgba(245, 158, 11, 0.2); height: 12px; border-radius: 6px;">
-                  <div style="width: 17%; background: #F59E0B; height: 100%; border-radius: 6px;"></div>
+                <div class="progress-track progress-track--amber">
+                  <div class="progress-fill progress-fill--amber" style="width: 17%;"></div>
                 </div>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Restante.</p>
+                <p class="progress-note">Restante.</p>
               </div>
             </div>
 
-            <p style="color: var(--text-main); font-weight: 600; margin-top: 24px; line-height: 1.6;">
+            <p class="problem-conclusion">
               Esta acumulación de estrés físico no solo genera dolor crónico en cuello y columna, sino que reduce la
               concentración, eleva el estrés y disminuye directamente el rendimiento cognitivo y la productividad.
             </p>
@@ -443,25 +437,24 @@
     <!-- ================================================================
          SECTION: ODS 3
          ================================================================ -->
-    <section class="ods-section" id="ods" style="padding: 80px 0; background: var(--bg-subtle);">
+    <section class="ods-section" id="ods">
       <div class="container reveal-slide">
-        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
-          <div style="flex: 1; min-width: 300px;">
-            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
-              <img src="assets/ods3-badge.svg" alt="ODS 3"
-                style="width: 120px; height: 120px; object-fit: contain; border-radius: 12px; box-shadow: var(--shadow-sm);" />
+        <div class="ods-layout">
+          <div class="ods-intro">
+            <div class="ods-brand-row">
+              <img src="assets/ods3-badge.svg" alt="ODS 3 - Salud y Bienestar" class="ods-badge-img" />
               <div>
-                <h2 style="font-size: 2rem; font-weight: 800; color: var(--text-main);">Alineación ODS</h2>
-                <h3 style="font-size: 1.2rem; color: #16A34A; font-weight: 700;">Objetivo 3: Salud y Bienestar</h3>
+                <h2 class="ods-heading">Alineación ODS</h2>
+                <h3 class="ods-subheading">Objetivo 3: Salud y Bienestar</h3>
               </div>
             </div>
-            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7;">
+            <p class="ods-description">
               PyVision está directamente vinculado con el ODS 3 de la ONU, atacando problemáticas de salud física y
               mental en entornos académicos y profesionales.
             </p>
           </div>
 
-          <div style="flex: 2; min-width: 340px;">
+          <div class="ods-table-wrap">
             <table class="ods-table">
               <thead>
                 <tr>
@@ -472,16 +465,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td data-label="Meta ONU" style="font-weight: bold; color: var(--text-main); font-size: 1.2rem;">3.4
-                  </td>
+                  <td data-label="Meta ONU" class="ods-meta-cell">3.4</td>
                   <td data-label="Descripción ODS">Reducir la mortalidad prematura y promover la salud mental y el
                     bienestar.</td>
                   <td data-label="Vínculo con PyVision">Combate el estrés académico, la fatiga y la ansiedad mediante
                     recordatorios de descanso activo y pausas de estiramiento.</td>
                 </tr>
                 <tr>
-                  <td data-label="Meta ONU" style="font-weight: bold; color: var(--text-main); font-size: 1.2rem;">3.d
-                  </td>
+                  <td data-label="Meta ONU" class="ods-meta-cell">3.d</td>
                   <td data-label="Descripción ODS">Reforzar la alerta temprana y la reducción de riesgos para la salud a
                     nivel global.</td>
                   <td data-label="Vínculo con PyVision">Actúa como un monitor preventivo que detecta posturas de riesgo
@@ -504,31 +495,27 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-section">
-          <img src="assets/logo-pyvision-white.svg" alt="PyVision" class="footer-logo"
-            style="height: 38px; width: auto; object-fit: contain; margin-bottom: 16px;" />
+          <img src="assets/logo-pyvision-white.svg" alt="PyVision" class="footer-logo" />
           <p class="footer-tagline">
             Tu asistente personal de ergonomía basado en Visión por Computadora.
           </p>
           <div class="footer-institutions">
             <div class="footer-inst-item">
-              <img src="assets/buap-logo-white.png" alt="BUAP" class="footer-inst-logo"
-                style="height: 48px; width: auto; object-fit: contain;" />
-              <span class="footer-inst-text"
-                style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px;">Facultad de Ciencias<br />de la
-                Computación</span>
+              <img src="assets/buap-logo-white.png" alt="BUAP" class="footer-inst-logo footer-inst-logo--buap" />
+              <span class="footer-inst-text">Facultad de Ciencias<br />de la Computación</span>
             </div>
-            <img src="assets/ods3-badge.svg" alt="ODS 3 - Salud y Bienestar" class="footer-inst-logo"
-              style="height: 44px; width: auto; object-fit: contain;" />
+            <img src="assets/ods3-badge.svg" alt="ODS 3 - Salud y Bienestar"
+              class="footer-inst-logo footer-inst-logo--ods" />
           </div>
         </div>
 
         <div>
           <div class="footer-col-title">Desarrolladores (BUAP)</div>
           <ul class="footer-links">
-            <li class="footer-link" style="cursor: default; pointer-events: none;">Diego Barbosa R.</li>
-            <li class="footer-link" style="cursor: default; pointer-events: none;">Eustaquio Arriaga D. A.</li>
-            <li class="footer-link" style="cursor: default; pointer-events: none;">Santos Márquez J.D.</li>
-            <li class="footer-link" style="cursor: default; pointer-events: none;">Torres González M.</li>
+            <li class="footer-link footer-link--static">Diego Barbosa R.</li>
+            <li class="footer-link footer-link--static">Eustaquio Arriaga D. A.</li>
+            <li class="footer-link footer-link--static">Santos Márquez J.D.</li>
+            <li class="footer-link footer-link--static">Torres González M.</li>
           </ul>
         </div>
 
