@@ -1,23 +1,19 @@
 /**
- * PyVision Solutions - Interactive Mechanics, Scroll Animations & Theme Toggle
+ * PyVision — Interactividad: tema claro/oscuro, simulador de eje postural,
+ * selector de capturas reales, scroll-spy y menú móvil accesible.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
-  initHeroAnimations();
-  initScrollReveal();
-  initMockupTelemetry();
+  initPostureSimulator();
+  initShowcaseTabs();
   initScrollSpy();
   initCopyInstallCommand();
   initMobileMenu();
-  // Only enable 3D tilt on non-touch devices
-  if (!('ontouchstart' in window)) {
-    init3DTiltEffect();
-  }
 });
 
 /**
- * 0. THEME TOGGLE (Light/Dark Mode)
+ * 1. THEME TOGGLE (Light/Dark Mode)
  */
 function initThemeToggle() {
   const toggleBtn = document.getElementById('themeToggle');
@@ -33,7 +29,6 @@ function initThemeToggle() {
     });
   }
 
-  // Check for saved preference or system preference
   const savedTheme = localStorage.getItem('pyvision-theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -59,7 +54,6 @@ function initThemeToggle() {
   if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
   if (mobileToggleBtn) mobileToggleBtn.addEventListener('click', toggleTheme);
 
-  // Listen for system theme changes
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     if (!localStorage.getItem('pyvision-theme')) {
       if (e.matches) {
@@ -73,54 +67,13 @@ function initThemeToggle() {
 }
 
 /**
- * 1. HERO ENTRANCE ANIMATIONS (Staggered Fade-In)
+ * 2. SIMULADOR DE EJE POSTURAL (Canvas HiDPI con línea de plomada)
  */
-function initHeroAnimations() {
-  const staggerItems = document.querySelectorAll('.hero-stagger');
-  const mockupItem = document.querySelector('.mockup-fade');
-
-  staggerItems.forEach((item) => {
-    item.classList.add('animate');
-  });
-
-  if (mockupItem) {
-    mockupItem.classList.add('animate');
-  }
-}
-
-/**
- * 2. SCROLL REVEAL ANIMATIONS (IntersectionObserver for Tech Grid & Banner)
- */
-function initScrollReveal() {
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px 0px -50px 0px',
-    threshold: 0.15
-  };
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  const revealCards = document.querySelectorAll('.reveal-card, .reveal-slide');
-  revealCards.forEach((element) => {
-    revealObserver.observe(element);
-  });
-}
-
-/**
- * 3. INTERACTIVE TELEMETRY MOCKUP & POSE SIMULATION CANVAS
- *    Uses key body landmarks for posture detection demo
- */
-function initMockupTelemetry() {
+function initPostureSimulator() {
   const canvas = document.getElementById('poseCanvas');
   const postureStatusElement = document.getElementById('postureStatus');
-  const statusIndicator = document.querySelector('.status-indicator');
+  const angleReadout = document.getElementById('angleReadout');
+  const shoulderReadout = document.getElementById('shoulderReadout');
   const controlBtns = document.querySelectorAll('.control-btn');
 
   if (!canvas) return;
@@ -133,6 +86,7 @@ function initMockupTelemetry() {
   let cssHeight = 0;
   let isVisible = true;
   let rafId = null;
+  let frameCount = 0;
 
   function resizeCanvas() {
     const parent = canvas.parentElement;
@@ -151,6 +105,36 @@ function initMockupTelemetry() {
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
+  function drawCalibrationAxis(w, h) {
+    const centerX = w / 2;
+
+    // Eje vertical de plomada (firma visual)
+    ctx.save();
+    ctx.setLineDash([4, 6]);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(244, 244, 245, 0.22)';
+    ctx.beginPath();
+    ctx.moveTo(centerX, 18);
+    ctx.lineTo(centerX, h - 18);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Marcas de calibración a lo largo del eje
+    ctx.strokeStyle = 'rgba(244, 244, 245, 0.16)';
+    for (let y = 32; y < h - 24; y += 36) {
+      ctx.beginPath();
+      ctx.moveTo(centerX - 6, y);
+      ctx.lineTo(centerX + 6, y);
+      ctx.stroke();
+    }
+
+    // Etiqueta superior de eje 0°
+    ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle = 'rgba(161, 161, 170, 0.8)';
+    ctx.fillText('EJE 0°', centerX + 10, 26);
+    ctx.restore();
+  }
+
   function drawSkeleton(advance = true) {
     const w = cssWidth;
     const h = cssHeight;
@@ -159,69 +143,50 @@ function initMockupTelemetry() {
     ctx.clearRect(0, 0, w, h);
 
     if (advance && !reducedMotionQuery.matches) {
-      angleOffset += 0.03;
+      angleOffset += 0.028;
     }
 
-    // Scale skeleton proportionally to fit both desktop and compact mobile heights
-    const scale = Math.min(1, h / 320, w / 340);
-    const sway = reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 6 * scale;
+    const scale = Math.min(1, h / 300, w / 340);
+    const sway = reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 5 * scale;
     const baseNeckY = h * 0.36;
     const alertShift = mode === 'alert'
-      ? (18 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset * 3) * 10)) * scale
+      ? (18 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset * 2.5) * 6)) * scale
       : 0;
+    const lateralLean = mode === 'alert' ? 16 * scale : 0;
+
+    const neckX = w / 2 + sway + lateralLean * 0.6;
     const neckY = baseNeckY + alertShift;
 
-    // Head
-    const headX = w / 2 + sway * 0.5;
-    const headY = neckY - 42 * scale;
+    const headX = neckX + lateralLean * 0.7;
+    const headY = neckY - 40 * scale;
 
-    // Neck
-    const neckX = w / 2 + sway;
-
-    // Shoulders
     const leftShoulderX = w / 2 - 62 * scale + sway;
     const rightShoulderX = w / 2 + 62 * scale + sway;
-    const shoulderY = neckY + 26 * scale;
+    const leftShoulderY = neckY + (mode === 'alert' ? 20 : 26) * scale;
+    const rightShoulderY = neckY + (mode === 'alert' ? 34 : 26) * scale;
 
-    // Elbows
-    const leftElbowX = leftShoulderX - 32 * scale;
-    const leftElbowY = shoulderY + 58 * scale;
-    const rightElbowX = rightShoulderX + 32 * scale;
-    const rightElbowY = shoulderY + 58 * scale;
+    const leftElbowX = leftShoulderX - 30 * scale;
+    const leftElbowY = leftShoulderY + 56 * scale;
+    const rightElbowX = rightShoulderX + 30 * scale;
+    const rightElbowY = rightShoulderY + 56 * scale;
 
-    // Wrists
-    const leftWristX = leftElbowX - 14 * scale;
-    const leftWristY = leftElbowY + 44 * scale;
-    const rightWristX = rightElbowX + 14 * scale;
-    const rightWristY = rightElbowY + 44 * scale;
+    const leftWristX = leftElbowX - 12 * scale;
+    const leftWristY = leftElbowY + 42 * scale;
+    const rightWristX = rightElbowX + 12 * scale;
+    const rightWristY = rightElbowY + 42 * scale;
 
-    // Spine / Torso
-    const spineX = w / 2 + sway * 0.8;
-    const spineY = shoulderY + 88 * scale;
+    const spineX = w / 2 + sway * 0.5;
+    const spineY = baseNeckY + 110 * scale;
 
-    // Hip
-    const leftHipX = w / 2 - 34 * scale + sway * 0.6;
-    const rightHipX = w / 2 + 34 * scale + sway * 0.6;
+    const leftHipX = w / 2 - 34 * scale + sway * 0.4;
+    const rightHipX = w / 2 + 34 * scale + sway * 0.4;
     const hipY = spineY + 14 * scale;
 
-    // Color Theme based on mode
-    let strokeColor = '#7B2CBF';
-    let jointColor = '#3B82F6';
-
-    if (mode === 'alert') {
-      strokeColor = '#EF4444';
-      jointColor = '#F59E0B';
-    } else if (mode === 'mesh') {
-      strokeColor = '#38BDF8';
-      jointColor = '#818CF8';
-    }
-
-    // If mesh mode, render analysis grid behind skeleton
+    // Retícula técnica opcional en modo MediaPipe
     if (mode === 'mesh') {
-      ctx.shadowBlur = 0;
       ctx.lineWidth = 0.5;
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
-      const step = Math.max(18, Math.round(25 * scale));
+      ctx.strokeStyle = 'rgba(96, 165, 250, 0.16)';
+      const step = Math.max(20, Math.round(28 * scale));
       for (let i = 0; i < w; i += step) {
         ctx.beginPath();
         ctx.moveTo(i, 0);
@@ -236,24 +201,35 @@ function initMockupTelemetry() {
       }
     }
 
-    ctx.shadowBlur = 12 * scale;
-    ctx.shadowColor = strokeColor;
+    drawCalibrationAxis(w, h);
 
-    // Draw Skeleton Lines
-    ctx.lineWidth = Math.max(2, 3 * scale);
+    // Colores semánticos planos (sin halos)
+    let strokeColor = '#4ADE80';
+    let jointColor = '#A78BFA';
+
+    if (mode === 'alert') {
+      strokeColor = '#F87171';
+      jointColor = '#FBBF24';
+    } else if (mode === 'mesh') {
+      strokeColor = '#60A5FA';
+      jointColor = '#A78BFA';
+    }
+
+    // Líneas del esqueleto
+    ctx.lineWidth = Math.max(2, 2.6 * scale);
     ctx.strokeStyle = strokeColor;
 
     ctx.beginPath();
     ctx.moveTo(headX, headY);
     ctx.lineTo(neckX, neckY);
     ctx.moveTo(neckX, neckY);
-    ctx.lineTo(leftShoulderX, shoulderY);
+    ctx.lineTo(leftShoulderX, leftShoulderY);
     ctx.moveTo(neckX, neckY);
-    ctx.lineTo(rightShoulderX, shoulderY);
-    ctx.moveTo(leftShoulderX, shoulderY);
+    ctx.lineTo(rightShoulderX, rightShoulderY);
+    ctx.moveTo(leftShoulderX, leftShoulderY);
     ctx.lineTo(leftElbowX, leftElbowY);
     ctx.lineTo(leftWristX, leftWristY);
-    ctx.moveTo(rightShoulderX, shoulderY);
+    ctx.moveTo(rightShoulderX, rightShoulderY);
     ctx.lineTo(rightElbowX, rightElbowY);
     ctx.lineTo(rightWristX, rightWristY);
     ctx.moveTo(neckX, neckY);
@@ -264,18 +240,18 @@ function initMockupTelemetry() {
     ctx.lineTo(rightHipX, hipY);
     ctx.stroke();
 
-    // Head circle
+    // Cabeza
     ctx.beginPath();
-    ctx.arc(headX, headY, 17 * scale, 0, Math.PI * 2);
+    ctx.arc(headX, headY, 16 * scale, 0, Math.PI * 2);
     ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = Math.max(1.8, 2.5 * scale);
+    ctx.lineWidth = Math.max(1.8, 2.2 * scale);
     ctx.stroke();
 
-    // Draw Joint Nodes
+    // Puntos clave (landmarks)
     const joints = [
       { x: neckX, y: neckY },
-      { x: leftShoulderX, y: shoulderY },
-      { x: rightShoulderX, y: shoulderY },
+      { x: leftShoulderX, y: leftShoulderY },
+      { x: rightShoulderX, y: rightShoulderY },
       { x: leftElbowX, y: leftElbowY },
       { x: rightElbowX, y: rightElbowY },
       { x: leftWristX, y: leftWristY },
@@ -285,32 +261,29 @@ function initMockupTelemetry() {
       { x: rightHipX, y: hipY }
     ];
 
-    ctx.shadowBlur = 0;
-    const jointRadius = Math.max(3.5, 5 * scale);
+    const jointRadius = Math.max(3.2, 4.5 * scale);
     joints.forEach((joint) => {
       ctx.beginPath();
       ctx.arc(joint.x, joint.y, jointRadius, 0, Math.PI * 2);
       ctx.fillStyle = jointColor;
       ctx.fill();
-      ctx.lineWidth = Math.max(1.5, 2 * scale);
-      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0D1014';
       ctx.stroke();
     });
 
-    // Angle indicator for posture mode
-    if (mode === 'posture' || mode === 'alert') {
-      ctx.beginPath();
-      ctx.arc(neckX, neckY, 24 * scale, Math.PI * 0.3, Math.PI * 0.7);
-      ctx.strokeStyle = mode === 'alert' ? 'rgba(239,68,68,0.5)' : 'rgba(123,44,191,0.4)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+    // Lectura de ángulo cervical
+    const angleVal = mode === 'alert'
+      ? Math.round(17 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 3))
+      : Math.round(3 + (reducedMotionQuery.matches ? 0 : Math.abs(Math.sin(angleOffset)) * 2));
 
-      const angleVal = mode === 'alert'
-        ? (15 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 5)).toFixed(0)
-        : (3 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 2)).toFixed(0);
-      ctx.font = `600 ${Math.max(10, Math.round(11 * scale))}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillStyle = mode === 'alert' ? '#EF4444' : '#A78BFA';
-      ctx.fillText(angleVal + '°', neckX + 26 * scale, neckY + 8 * scale);
+    ctx.font = `600 ${Math.max(10, Math.round(11 * scale))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.fillStyle = strokeColor;
+    ctx.fillText(`${angleVal}°`, neckX + 20 * scale, neckY + 4 * scale);
+
+    frameCount += 1;
+    if (angleReadout && (frameCount % 8 === 0 || !advance)) {
+      angleReadout.textContent = `${angleVal}°`;
     }
   }
 
@@ -340,7 +313,6 @@ function initMockupTelemetry() {
     }
   }
 
-  // Pause animation when canvas is off-screen
   if ('IntersectionObserver' in window) {
     const canvasObserver = new IntersectionObserver((entries) => {
       isVisible = entries[0].isIntersecting;
@@ -364,7 +336,6 @@ function initMockupTelemetry() {
 
   startAnimation();
 
-  // Control Mode Toggle Handler
   controlBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       controlBtns.forEach((b) => {
@@ -376,33 +347,52 @@ function initMockupTelemetry() {
       mode = btn.dataset.mode;
 
       if (postureStatusElement) {
+        postureStatusElement.setAttribute('data-state', mode);
         if (mode === 'alert') {
-          postureStatusElement.innerText = '⚠ Inclinación detectada';
-          postureStatusElement.style.color = '#EF4444';
-          if (statusIndicator) statusIndicator.style.background = '#EF4444';
+          postureStatusElement.textContent = 'Inclinación detectada';
+          if (shoulderReadout) shoulderReadout.textContent = 'Desnivelado';
         } else if (mode === 'mesh') {
-          postureStatusElement.innerText = '◎ Análisis Biomecánico';
-          postureStatusElement.style.color = '#38BDF8';
-          if (statusIndicator) statusIndicator.style.background = '#38BDF8';
+          postureStatusElement.textContent = 'Malla MediaPipe';
+          if (shoulderReadout) shoulderReadout.textContent = '10 puntos';
         } else {
-          postureStatusElement.innerText = '✓ Postura Optimizada';
-          postureStatusElement.style.color = '#4ADE80';
-          if (statusIndicator) statusIndicator.style.background = '#4ADE80';
+          postureStatusElement.textContent = 'Postura alineada';
+          if (shoulderReadout) shoulderReadout.textContent = 'Nivelado';
         }
       }
 
-      if (reducedMotionQuery.matches) {
-        drawSkeleton(false);
-      }
+      drawSkeleton(false);
     });
   });
 }
 
 /**
- * 3B. NAVBAR SCROLL SPY (Active section highlight)
+ * 3. SELECTOR DE CAPTURAS REALES DE PYSIDE6
+ */
+function initShowcaseTabs() {
+  const tabs = document.querySelectorAll('.showcase-tab');
+  const panels = document.querySelectorAll('.showcase-panel');
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.screen;
+      tabs.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `panel-${target}`);
+      });
+    });
+  });
+}
+
+/**
+ * 4. NAVBAR SCROLL SPY
  */
 function initScrollSpy() {
-  const sections = document.querySelectorAll('section[id="features"], section[id="problem"], section[id="ods"]');
+  const sections = document.querySelectorAll('section[id="interface"], section[id="features"], section[id="problem"], section[id="ods"]');
   const navLinks = document.querySelectorAll('.nav-menu .nav-link[href^="#"], .mobile-menu-panel .mobile-nav-link[href^="#"]');
 
   if (!sections.length || !navLinks.length || !('IntersectionObserver' in window)) return;
@@ -422,7 +412,7 @@ function initScrollSpy() {
 }
 
 /**
- * 3C. COPY INSTALL COMMAND ON DOWNLOAD PAGE
+ * 5. COPIAR COMANDOS DE INSTALACIÓN (download.html)
  */
 function initCopyInstallCommand() {
   const copyBtn = document.getElementById('copyInstallBtn');
@@ -432,7 +422,7 @@ function initCopyInstallCommand() {
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(cmdEl.textContent.trim());
-      copyBtn.textContent = '¡Copiado!';
+      copyBtn.textContent = 'Copiado';
       setTimeout(() => {
         copyBtn.textContent = 'Copiar';
       }, 2000);
@@ -446,58 +436,7 @@ function initCopyInstallCommand() {
 }
 
 /**
- * 4. ADVANCED 3D TILT EFFECT (Magnetic Hover)
- */
-function init3DTiltEffect() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const tiltElements = document.querySelectorAll('.tech-card, .ui-feature-box');
-
-  tiltElements.forEach((el) => {
-    let rafId = null;
-    let lastEvent = null;
-
-    function applyTilt() {
-      rafId = null;
-      if (!lastEvent) return;
-
-      const rect = el.getBoundingClientRect();
-      const x = lastEvent.clientX - rect.left;
-      const y = lastEvent.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const tiltX = ((y - centerY) / centerY) * -5;
-      const tiltY = ((x - centerX) / centerX) * 5;
-
-      el.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02)`;
-      el.style.transition = 'transform 0.1s ease';
-      el.style.zIndex = '10';
-    }
-
-    el.addEventListener('mousemove', (e) => {
-      lastEvent = e;
-      if (!rafId) {
-        rafId = requestAnimationFrame(applyTilt);
-      }
-    });
-
-    el.addEventListener('mouseleave', () => {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      lastEvent = null;
-      el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      el.style.transition = 'transform 0.5s var(--ease-out-smooth)';
-      el.style.zIndex = '1';
-    });
-  });
-}
-
-/**
- * 7. MOBILE MENU (Slide-in Panel with Overlay)
+ * 6. MENÚ MÓVIL ACCESIBLE CON FOCUS TRAP
  */
 function initMobileMenu() {
   const toggleBtn = document.getElementById('mobileMenuToggle');
@@ -515,9 +454,7 @@ function initMobileMenu() {
     panel.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     toggleBtn.setAttribute('aria-expanded', 'true');
-    if (closeBtn) {
-      closeBtn.focus();
-    }
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeMenu(restoreFocus = true) {
@@ -526,24 +463,18 @@ function initMobileMenu() {
     panel.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     toggleBtn.setAttribute('aria-expanded', 'false');
-    if (restoreFocus) {
-      toggleBtn.focus();
-    }
+    if (restoreFocus) toggleBtn.focus();
   }
 
   toggleBtn.addEventListener('click', openMenu);
   if (closeBtn) closeBtn.addEventListener('click', () => closeMenu(true));
   overlay.addEventListener('click', () => closeMenu(true));
 
-  // Close menu when a navigation link is clicked
   const navLinks = panel.querySelectorAll('.mobile-nav-link');
   navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      closeMenu(false);
-    });
+    link.addEventListener('click', () => closeMenu(false));
   });
 
-  // Keyboard handling: Escape to close & Tab focus trap inside open panel
   document.addEventListener('keydown', (e) => {
     if (!panel.classList.contains('active')) return;
 
@@ -568,7 +499,6 @@ function initMobileMenu() {
     }
   });
 
-  // Close menu if window resizes above mobile breakpoint
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768 && panel.classList.contains('active')) {
       closeMenu(false);

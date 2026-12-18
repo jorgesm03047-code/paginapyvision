@@ -38,3 +38,6 @@ dist/
 *.tmp
 *.bak
 *~
+
+# Local design audit artifacts
+.unslop-anything/
