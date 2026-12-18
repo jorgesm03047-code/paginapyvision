@@ -431,6 +431,17 @@ p {
   animation: float 6s ease-in-out infinite;
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 .mockup-window {
   background: var(--bg-dark);
   border-radius: var(--radius-md);
@@ -1023,11 +1034,13 @@ p {
   -webkit-backdrop-filter: blur(4px);
   z-index: 999;
   opacity: 0;
-  transition: opacity 0.3s var(--ease-out-smooth);
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease-out-smooth), visibility 0.3s;
 }
 
 .mobile-menu-overlay.active {
   opacity: 1;
+  visibility: visible;
 }
 
 /* mobile menu panel */

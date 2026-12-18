@@ -106,66 +106,90 @@ function initScrollReveal() {
  */
 function initMockupTelemetry() {
   const canvas = document.getElementById('poseCanvas');
-  const fpsElement = document.getElementById('fpsValue');
   const postureStatusElement = document.getElementById('postureStatus');
+  const statusIndicator = document.querySelector('.status-indicator');
   const controlBtns = document.querySelectorAll('.control-btn');
 
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let mode = 'posture';
   let angleOffset = 0;
+  let cssWidth = 0;
+  let cssHeight = 0;
+  let isVisible = true;
+  let rafId = null;
 
   function resizeCanvas() {
-    canvas.width = canvas.parentElement.clientWidth;
-    canvas.height = canvas.parentElement.clientHeight;
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cssWidth = parent.clientWidth;
+    cssHeight = parent.clientHeight;
+    canvas.width = Math.round(cssWidth * dpr);
+    canvas.height = Math.round(cssHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (reducedMotionQuery.matches) {
+      drawSkeleton(false);
+    }
   }
 
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  function drawSkeleton() {
-    const w = canvas.width;
-    const h = canvas.height;
+  function drawSkeleton(advance = true) {
+    const w = cssWidth;
+    const h = cssHeight;
+    if (!w || !h) return;
 
     ctx.clearRect(0, 0, w, h);
 
-    angleOffset += 0.03;
-    const sway = Math.sin(angleOffset) * 6;
-    const neckY = mode === 'alert' ? 140 + Math.sin(angleOffset * 3) * 12 : 120;
+    if (advance && !reducedMotionQuery.matches) {
+      angleOffset += 0.03;
+    }
+
+    // Scale skeleton proportionally to fit both desktop and compact mobile heights
+    const scale = Math.min(1, h / 320, w / 340);
+    const sway = reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 6 * scale;
+    const baseNeckY = h * 0.36;
+    const alertShift = mode === 'alert'
+      ? (18 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset * 3) * 10)) * scale
+      : 0;
+    const neckY = baseNeckY + alertShift;
 
     // Head
     const headX = w / 2 + sway * 0.5;
-    const headY = neckY - 45;
+    const headY = neckY - 42 * scale;
 
     // Neck
     const neckX = w / 2 + sway;
 
     // Shoulders
-    const leftShoulderX = w / 2 - 65 + sway;
-    const rightShoulderX = w / 2 + 65 + sway;
-    const shoulderY = neckY + 30;
+    const leftShoulderX = w / 2 - 62 * scale + sway;
+    const rightShoulderX = w / 2 + 62 * scale + sway;
+    const shoulderY = neckY + 26 * scale;
 
     // Elbows
-    const leftElbowX = leftShoulderX - 35;
-    const leftElbowY = shoulderY + 65;
-    const rightElbowX = rightShoulderX + 35;
-    const rightElbowY = shoulderY + 65;
+    const leftElbowX = leftShoulderX - 32 * scale;
+    const leftElbowY = shoulderY + 58 * scale;
+    const rightElbowX = rightShoulderX + 32 * scale;
+    const rightElbowY = shoulderY + 58 * scale;
 
     // Wrists
-    const leftWristX = leftElbowX - 15;
-    const leftWristY = leftElbowY + 50;
-    const rightWristX = rightElbowX + 15;
-    const rightWristY = rightElbowY + 50;
+    const leftWristX = leftElbowX - 14 * scale;
+    const leftWristY = leftElbowY + 44 * scale;
+    const rightWristX = rightElbowX + 14 * scale;
+    const rightWristY = rightElbowY + 44 * scale;
 
     // Spine / Torso
     const spineX = w / 2 + sway * 0.8;
-    const spineY = shoulderY + 100;
+    const spineY = shoulderY + 88 * scale;
 
     // Hip
-    const leftHipX = w / 2 - 35 + sway * 0.6;
-    const rightHipX = w / 2 + 35 + sway * 0.6;
-    const hipY = spineY + 15;
+    const leftHipX = w / 2 - 34 * scale + sway * 0.6;
+    const rightHipX = w / 2 + 34 * scale + sway * 0.6;
+    const hipY = spineY + 14 * scale;
 
     // Color Theme based on mode
     let strokeColor = '#7B2CBF';
@@ -179,33 +203,48 @@ function initMockupTelemetry() {
       jointColor = '#818CF8';
     }
 
-    ctx.shadowBlur = 12;
+    // If mesh mode, render analysis grid behind skeleton
+    if (mode === 'mesh') {
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 0.5;
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
+      const step = Math.max(18, Math.round(25 * scale));
+      for (let i = 0; i < w; i += step) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, h);
+        ctx.stroke();
+      }
+      for (let j = 0; j < h; j += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, j);
+        ctx.lineTo(w, j);
+        ctx.stroke();
+      }
+    }
+
+    ctx.shadowBlur = 12 * scale;
     ctx.shadowColor = strokeColor;
 
     // Draw Skeleton Lines
-    ctx.lineWidth = 3;
+    ctx.lineWidth = Math.max(2, 3 * scale);
     ctx.strokeStyle = strokeColor;
 
     ctx.beginPath();
-    // Head to Neck
     ctx.moveTo(headX, headY);
     ctx.lineTo(neckX, neckY);
-    // Neck to Shoulders
     ctx.moveTo(neckX, neckY);
     ctx.lineTo(leftShoulderX, shoulderY);
     ctx.moveTo(neckX, neckY);
     ctx.lineTo(rightShoulderX, shoulderY);
-    // Arms
     ctx.moveTo(leftShoulderX, shoulderY);
     ctx.lineTo(leftElbowX, leftElbowY);
     ctx.lineTo(leftWristX, leftWristY);
     ctx.moveTo(rightShoulderX, shoulderY);
     ctx.lineTo(rightElbowX, rightElbowY);
     ctx.lineTo(rightWristX, rightWristY);
-    // Spine
     ctx.moveTo(neckX, neckY);
     ctx.lineTo(spineX, spineY);
-    // Hips
     ctx.moveTo(spineX, spineY);
     ctx.lineTo(leftHipX, hipY);
     ctx.moveTo(spineX, spineY);
@@ -214,9 +253,9 @@ function initMockupTelemetry() {
 
     // Head circle
     ctx.beginPath();
-    ctx.arc(headX, headY, 18, 0, Math.PI * 2);
+    ctx.arc(headX, headY, 17 * scale, 0, Math.PI * 2);
     ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = Math.max(1.8, 2.5 * scale);
     ctx.stroke();
 
     // Draw Joint Nodes
@@ -234,59 +273,83 @@ function initMockupTelemetry() {
     ];
 
     ctx.shadowBlur = 0;
+    const jointRadius = Math.max(3.5, 5 * scale);
     joints.forEach((joint) => {
       ctx.beginPath();
-      ctx.arc(joint.x, joint.y, 5, 0, Math.PI * 2);
+      ctx.arc(joint.x, joint.y, jointRadius, 0, Math.PI * 2);
       ctx.fillStyle = jointColor;
       ctx.fill();
-      ctx.lineWidth = 2;
+      ctx.lineWidth = Math.max(1.5, 2 * scale);
       ctx.strokeStyle = '#FFFFFF';
       ctx.stroke();
     });
 
     // Angle indicator for posture mode
     if (mode === 'posture' || mode === 'alert') {
-      // Neck-Spine angle arc
       ctx.beginPath();
-      ctx.arc(neckX, neckY, 25, Math.PI * 0.3, Math.PI * 0.7);
+      ctx.arc(neckX, neckY, 24 * scale, Math.PI * 0.3, Math.PI * 0.7);
       ctx.strokeStyle = mode === 'alert' ? 'rgba(239,68,68,0.5)' : 'rgba(123,44,191,0.4)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Angle text
-      const angleVal = mode === 'alert' ? (15 + Math.sin(angleOffset) * 5).toFixed(0) : (3 + Math.sin(angleOffset) * 2).toFixed(0);
-      ctx.font = '600 11px Plus Jakarta Sans, sans-serif';
+      const angleVal = mode === 'alert'
+        ? (15 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 5)).toFixed(0)
+        : (3 + (reducedMotionQuery.matches ? 0 : Math.sin(angleOffset) * 2)).toFixed(0);
+      ctx.font = `600 ${Math.max(10, Math.round(11 * scale))}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillStyle = mode === 'alert' ? '#EF4444' : '#A78BFA';
-      ctx.fillText(angleVal + '°', neckX + 28, neckY + 8);
+      ctx.fillText(angleVal + '°', neckX + 26 * scale, neckY + 8 * scale);
     }
-
-    // If mesh mode, render analysis grid
-    if (mode === 'mesh') {
-      ctx.lineWidth = 0.5;
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
-      for (let i = 0; i < w; i += 25) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i, h);
-        ctx.stroke();
-      }
-      for (let j = 0; j < h; j += 25) {
-        ctx.beginPath();
-        ctx.moveTo(0, j);
-        ctx.lineTo(w, j);
-        ctx.stroke();
-      }
-    }
-
-    // Simulated FPS Counter
-    if (fpsElement && Math.random() < 0.1) {
-      fpsElement.innerText = (29.7 + Math.random() * 0.5).toFixed(1) + ' FPS';
-    }
-
-    requestAnimationFrame(drawSkeleton);
   }
 
-  drawSkeleton();
+  function loop() {
+    if (!isVisible || reducedMotionQuery.matches) {
+      rafId = null;
+      return;
+    }
+    drawSkeleton(true);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function startAnimation() {
+    if (reducedMotionQuery.matches) {
+      drawSkeleton(false);
+      return;
+    }
+    if (!rafId && isVisible) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function stopAnimation() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  // Pause animation when canvas is off-screen
+  if ('IntersectionObserver' in window) {
+    const canvasObserver = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible) {
+        startAnimation();
+      } else {
+        stopAnimation();
+      }
+    }, { threshold: 0.05 });
+    canvasObserver.observe(canvas);
+  }
+
+  reducedMotionQuery.addEventListener('change', () => {
+    if (reducedMotionQuery.matches) {
+      stopAnimation();
+      drawSkeleton(false);
+    } else {
+      startAnimation();
+    }
+  });
+
+  startAnimation();
 
   // Control Mode Toggle Handler
   controlBtns.forEach((btn) => {
@@ -299,13 +362,20 @@ function initMockupTelemetry() {
         if (mode === 'alert') {
           postureStatusElement.innerText = '⚠ Inclinación detectada';
           postureStatusElement.style.color = '#EF4444';
+          if (statusIndicator) statusIndicator.style.background = '#EF4444';
         } else if (mode === 'mesh') {
           postureStatusElement.innerText = '◎ Análisis Biomecánico';
           postureStatusElement.style.color = '#38BDF8';
+          if (statusIndicator) statusIndicator.style.background = '#38BDF8';
         } else {
           postureStatusElement.innerText = '✓ Postura Optimizada';
           postureStatusElement.style.color = '#4ADE80';
+          if (statusIndicator) statusIndicator.style.background = '#4ADE80';
         }
+      }
+
+      if (reducedMotionQuery.matches) {
+        drawSkeleton(false);
       }
     });
   });
